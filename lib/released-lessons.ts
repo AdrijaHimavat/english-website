@@ -1,4 +1,6 @@
-export const releasedLessons=[
+import {publishedYouTubeLessons} from "./youtube-lessons";
+export type ReleasedLesson={slug:string;title:string;module:number};
+const baseLessons:ReleasedLesson[]=[
 {slug:"introduction",title:"Introduction",module:1},
 {slug:"menus-settings",title:"Instagram Menus and Settings",module:2},
 {slug:"security",title:"Instagram Security",module:3},
@@ -12,4 +14,6 @@ export const releasedLessons=[
 {slug:"interaction-techniques",title:"Interaction Techniques",module:8},
 {slug:"health-score",title:"Health Score",module:9},
 {slug:"bounce-rate",title:"Bounce Rate",module:9},
-] as const;
+];
+// Lessons published on YouTube follow the original 13, in course order.
+export const releasedLessons:ReleasedLesson[]=[...baseLessons,...publishedYouTubeLessons.map(l=>({slug:l.slug,title:l.title,module:l.module}))];

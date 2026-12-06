@@ -1,3 +1,4 @@
+import {youtubeLessons} from "./youtube-lessons";
 export type LessonVideo = {title:string;videoUrl:string|null};
 export const instagramModules:{title:string;lessons:LessonVideo[]}[] = [
   {
@@ -224,3 +225,6 @@ export const instagramModules:{title:string;lessons:LessonVideo[]}[] = [
     ]
   }
 ];
+
+// Topics covered by the YouTube lessons list their real lessons.
+instagramModules.forEach((m,i)=>{const ls=youtubeLessons.filter(l=>l.module===i+1);if(ls.length)m.lessons=ls.map(l=>({title:l.title,videoUrl:l.youtubeId?`https://www.youtube.com/watch?v=${l.youtubeId}`:null}))});
