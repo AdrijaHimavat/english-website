@@ -2,6 +2,546 @@
 export type YouTubeLesson = {slug:string;code:string;module:number;title:string;youtubeTitle:string;summary:string;points:string[];youtubeId:string|null};
 export const youtubeLessons:YouTubeLesson[] = [
  {
+  "slug": "bloggers-username",
+  "code": "Bloggers_01",
+  "module": 10,
+  "title": "Username for Bloggers",
+  "youtubeTitle": "Instagram Username Ideas for Bloggers (Easy to Remember & Find)",
+  "summary": "Your username should make you easier to find — not harder to remember. In this video I show you exactly how to set up your Instagram Username if you run a blog page, so new visitors instantly understand your page and want to follow.",
+  "points": [
+   "What makes a username easy to remember and search",
+   "Simple username formulas and real examples",
+   "Mistakes to avoid: symbols, dots and long names",
+   "How to use the Name field to appear in Instagram search"
+  ],
+  "youtubeId": "S-qoFpt-jMU"
+ },
+ {
+  "slug": "bloggers-profile-picture",
+  "code": "Bloggers_02",
+  "module": 10,
+  "title": "Profile Picture for Bloggers",
+  "youtubeTitle": "The Best Instagram Profile Picture for Bloggers",
+  "summary": "Before someone reads your Bio or watches a Reel, one of the first things they notice is your profile picture. In this video I show you exactly how to set up your Instagram Profile Picture if you run a blog page, so new visitors instantly understand your page and want to follow.",
+  "points": [
+   "What your profile picture needs to say in one second",
+   "The strongest options for this type of page",
+   "Photo, light and background tips",
+   "Common profile picture mistakes"
+  ],
+  "youtubeId": "xSgbXFOLA1M"
+ },
+ {
+  "slug": "bloggers-the-name-field",
+  "code": "Bloggers_03",
+  "module": 10,
+  "title": "The Name Field for Bloggers",
+  "youtubeTitle": "The Instagram Name Field: How Bloggers Get Found in Search",
+  "summary": "Your username helps people remember you. In this video I show you exactly how to set up your Instagram Name Field if you run a blog page, so new visitors instantly understand your page and want to follow.",
+  "points": [
+   "Username vs. Name field: the difference",
+   "How Instagram search uses your Name field",
+   "Keywords to add (and what not to repeat)",
+   "Examples you can copy"
+  ],
+  "youtubeId": "NyH3bTSN-Ew"
+ },
+ {
+  "slug": "bloggers-bio",
+  "code": "Bloggers_04",
+  "module": 10,
+  "title": "Bio for Bloggers",
+  "youtubeTitle": "How to Write the Perfect Instagram Bio for Bloggers",
+  "summary": "Your Bio has one job: quickly tell people why they should stay. In this video I show you exactly how to set up your Instagram Bio if you run a blog page, so new visitors instantly understand your page and want to follow.",
+  "points": [
+   "The structure of a bio that makes people stay",
+   "What to include and what to leave out",
+   "Examples you can adapt",
+   "Common bio mistakes"
+  ],
+  "youtubeId": "ZEwH7SMEIPg"
+ },
+ {
+  "slug": "bloggers-highlights",
+  "code": "Bloggers_05",
+  "module": 10,
+  "title": "Highlights for Bloggers",
+  "youtubeTitle": "Instagram Highlights Ideas for Bloggers (What to Include)",
+  "summary": "If someone visits your profile and wants to know more about you, where do they usually go next? In this video I show you exactly how to set up your Instagram Highlights if you run a blog page, so new visitors instantly understand your page and want to follow.",
+  "points": [
+   "Which Highlights every page of this type needs",
+   "How to organize them so visitors keep exploring",
+   "Highlights that build trust",
+   "Cover and order tips"
+  ],
+  "youtubeId": "FUrHQN-zax4"
+ },
+ {
+  "slug": "bloggers-post-covers",
+  "code": "Bloggers_06",
+  "module": 10,
+  "title": "Post Covers for Bloggers",
+  "youtubeTitle": "Instagram Post Covers for Bloggers: Make Your Grid Look Professional",
+  "summary": "Your post covers are the biggest part of your profile storefront. In this video I show you exactly how to set up your Instagram Post Covers if you run a blog page, so new visitors instantly understand your page and want to follow.",
+  "points": [
+   "When your post cover needs a title (and when it doesn't)",
+   "How to keep the grid consistent",
+   "Cover styles that work for this type of page",
+   "Mistakes that make a profile look messy"
+  ],
+  "youtubeId": "I9HaWXHr2Nc"
+ },
+ {
+  "slug": "online-shops-username-name",
+  "code": "Online_Shops_01",
+  "module": 10,
+  "title": "Username and Name for Online Shops",
+  "youtubeTitle": "Instagram Username & Name Ideas for Online Shops (Get Found in Search)",
+  "summary": "If people can't remember your shop's name, they can't come back and buy from you. In this video I show you exactly how to set up your Instagram Username and Name if you run an online shop, so new visitors instantly understand your page and want to follow.",
+  "points": [
+   "What makes a username easy to remember and search",
+   "Simple username formulas and real examples",
+   "Mistakes to avoid: symbols, dots and long names",
+   "How to use the Name field to appear in Instagram search"
+  ],
+  "youtubeId": "Idp3qcH29Yw"
+ },
+ {
+  "slug": "online-shops-profile-picture",
+  "code": "Online_Shops_02",
+  "module": 10,
+  "title": "Profile Picture for Online Shops",
+  "youtubeTitle": "The Best Instagram Profile Picture for Online Shops",
+  "summary": "Someone should understand what you sell before they even read your Bio. In this video I show you exactly how to set up your Instagram Profile Picture if you run an online shop, so new visitors instantly understand your page and want to follow.",
+  "points": [
+   "What your profile picture needs to say in one second",
+   "The strongest options for this type of page",
+   "Photo, light and background tips",
+   "Common profile picture mistakes"
+  ],
+  "youtubeId": "G0cYwsVXyhI"
+ },
+ {
+  "slug": "online-shops-bio",
+  "code": "Online_Shops_03",
+  "module": 10,
+  "title": "Bio for Online Shops",
+  "youtubeTitle": "How to Write the Perfect Instagram Bio for Online Shops",
+  "summary": "Your Bio should make buying from you feel easier — not harder. In this video I show you exactly how to set up your Instagram Bio if you run an online shop, so new visitors instantly understand your page and want to follow.",
+  "points": [
+   "The structure of a bio that makes people stay",
+   "What to include and what to leave out",
+   "Examples you can adapt",
+   "Common bio mistakes"
+  ],
+  "youtubeId": "Q2ieVhRDdiQ"
+ },
+ {
+  "slug": "online-shops-highlights",
+  "code": "Online_Shops_04",
+  "module": 10,
+  "title": "Highlights for Online Shops",
+  "youtubeTitle": "Instagram Highlights Ideas for Online Shops (What to Include)",
+  "summary": "Your Highlights should work like the shelves inside your store. In this video I show you exactly how to set up your Instagram Highlights if you run an online shop, so new visitors instantly understand your page and want to follow.",
+  "points": [
+   "Which Highlights every page of this type needs",
+   "How to organize them so visitors keep exploring",
+   "Highlights that build trust",
+   "Cover and order tips"
+  ],
+  "youtubeId": "YIHkK6Yqup8"
+ },
+ {
+  "slug": "online-shops-post-covers",
+  "code": "Online_Shops_05",
+  "module": 10,
+  "title": "Post Covers for Online Shops",
+  "youtubeTitle": "Instagram Post Covers for Online Shops: Make Your Grid Look Professional",
+  "summary": "For an online shop, your product is usually the cover. In this video I show you exactly how to set up your Instagram Post Covers if you run an online shop, so new visitors instantly understand your page and want to follow.",
+  "points": [
+   "When your post cover needs a title (and when it doesn't)",
+   "How to keep the grid consistent",
+   "Cover styles that work for this type of page",
+   "Mistakes that make a profile look messy"
+  ],
+  "youtubeId": "VOqRv-QGOeo"
+ },
+ {
+  "slug": "service-businesses-username-name",
+  "code": "Service_Businesses_01",
+  "module": 10,
+  "title": "Username and Name for Service Businesses",
+  "youtubeTitle": "Instagram Username & Name Ideas for Service Businesses (Get Found in Search)",
+  "summary": "For a service business, your Instagram name may end up on business cards, signs and advertisements — so don't make it complicated. In this video I show you exactly how to set up your Instagram Username and Name if you run a service business, so new visitors instantly understand your page and want to follow.",
+  "points": [
+   "What makes a username easy to remember and search",
+   "Simple username formulas and real examples",
+   "Mistakes to avoid: symbols, dots and long names",
+   "How to use the Name field to appear in Instagram search"
+  ],
+  "youtubeId": "I4yrxcH8E3g"
+ },
+ {
+  "slug": "service-businesses-profile-picture",
+  "code": "Service_Businesses_02",
+  "module": 10,
+  "title": "Profile Picture for Service Businesses",
+  "youtubeTitle": "The Best Instagram Profile Picture for Service Businesses",
+  "summary": "When people buy a service, they're not only buying the service — they're trusting the person providing it. In this video I show you exactly how to set up your Instagram Profile Picture if you run a service business, so new visitors instantly understand your page and want to follow.",
+  "points": [
+   "What your profile picture needs to say in one second",
+   "The strongest options for this type of page",
+   "Photo, light and background tips",
+   "Common profile picture mistakes"
+  ],
+  "youtubeId": "mjDtwfCYK_g"
+ },
+ {
+  "slug": "service-businesses-bio",
+  "code": "Service_Businesses_03",
+  "module": 10,
+  "title": "Bio for Service Businesses",
+  "youtubeTitle": "How to Write the Perfect Instagram Bio for Service Businesses",
+  "summary": "A service-business Bio needs to answer two questions: What do I get here, and why should I trust you? In this video I show you exactly how to set up your Instagram Bio if you run a service business, so new visitors instantly understand your page and want to follow.",
+  "points": [
+   "The structure of a bio that makes people stay",
+   "What to include and what to leave out",
+   "Examples you can adapt",
+   "Common bio mistakes"
+  ],
+  "youtubeId": "lTj_uO70LdE"
+ },
+ {
+  "slug": "service-businesses-highlights",
+  "code": "Service_Businesses_04",
+  "module": 10,
+  "title": "Highlights for Service Businesses",
+  "youtubeTitle": "Instagram Highlights Ideas for Service Businesses (What to Include)",
+  "summary": "If you're selling a service, your Highlights need to remove doubt before the customer ever sends you a message. In this video I show you exactly how to set up your Instagram Highlights if you run a service business, so new visitors instantly understand your page and want to follow.",
+  "points": [
+   "Which Highlights every page of this type needs",
+   "How to organize them so visitors keep exploring",
+   "Highlights that build trust",
+   "Cover and order tips"
+  ],
+  "youtubeId": "h0ONlcl9-g4"
+ },
+ {
+  "slug": "service-businesses-post-covers",
+  "code": "Service_Businesses_05",
+  "module": 10,
+  "title": "Post Covers for Service Businesses",
+  "youtubeTitle": "Instagram Post Covers for Service Businesses: Make Your Grid Look Professional",
+  "summary": "Not every service post needs a title on the cover. In this video I show you exactly how to set up your Instagram Post Covers if you run a service business, so new visitors instantly understand your page and want to follow.",
+  "points": [
+   "When your post cover needs a title (and when it doesn't)",
+   "How to keep the grid consistent",
+   "Cover styles that work for this type of page",
+   "Mistakes that make a profile look messy"
+  ],
+  "youtubeId": "on0xOu9gmuY"
+ },
+ {
+  "slug": "educational-username-name",
+  "code": "Educational_01",
+  "module": 10,
+  "title": "Username and Name for Educational Pages",
+  "youtubeTitle": "Instagram Username & Name Ideas for Educational Pages (Get Found in Search)",
+  "summary": "If you're selling knowledge, people need to trust the person behind the knowledge. In this video I show you exactly how to set up your Instagram Username and Name if you run an educational page, so new visitors instantly understand your page and want to follow.",
+  "points": [
+   "What makes a username easy to remember and search",
+   "Simple username formulas and real examples",
+   "Mistakes to avoid: symbols, dots and long names",
+   "How to use the Name field to appear in Instagram search"
+  ],
+  "youtubeId": "P3Q0S03qvuI"
+ },
+ {
+  "slug": "educational-profile-picture",
+  "code": "Educational_02",
+  "module": 10,
+  "title": "Profile Picture for Educational Pages",
+  "youtubeTitle": "The Best Instagram Profile Picture for Educational Pages",
+  "summary": "Your profile picture should make people think: “I can trust this person to teach me.” In this video I show you exactly how to set up your Instagram Profile Picture if you run an educational page, so new visitors instantly understand your page and want to follow.",
+  "points": [
+   "What your profile picture needs to say in one second",
+   "The strongest options for this type of page",
+   "Photo, light and background tips",
+   "Common profile picture mistakes"
+  ],
+  "youtubeId": "tb8G2ljYrFI"
+ },
+ {
+  "slug": "educational-bio",
+  "code": "Educational_03",
+  "module": 10,
+  "title": "Bio for Educational Pages",
+  "youtubeTitle": "How to Write the Perfect Instagram Bio for Educational Pages",
+  "summary": "Every educational Bio should answer two questions immediately: What will I learn, and why should I learn it from you? In this video I show you exactly how to set up your Instagram Bio if you run an educational page, so new visitors instantly understand your page and want to follow.",
+  "points": [
+   "The structure of a bio that makes people stay",
+   "What to include and what to leave out",
+   "Examples you can adapt",
+   "Common bio mistakes"
+  ],
+  "youtubeId": "HyPZ9vVvIfs"
+ },
+ {
+  "slug": "educational-highlights",
+  "code": "Educational_04",
+  "module": 10,
+  "title": "Highlights for Educational Pages",
+  "youtubeTitle": "Instagram Highlights Ideas for Educational Pages (What to Include)",
+  "summary": "Your Highlights can answer questions before your audience even asks them. In this video I show you exactly how to set up your Instagram Highlights if you run an educational page, so new visitors instantly understand your page and want to follow.",
+  "points": [
+   "Which Highlights every page of this type needs",
+   "How to organize them so visitors keep exploring",
+   "Highlights that build trust",
+   "Cover and order tips"
+  ],
+  "youtubeId": "TbQ7zT_K6cA"
+ },
+ {
+  "slug": "educational-post-covers",
+  "code": "Educational_05",
+  "module": 10,
+  "title": "Post Covers for Educational Pages",
+  "youtubeTitle": "Instagram Post Covers for Educational Pages: Make Your Grid Look Professional",
+  "summary": "Educational covers have one major advantage: the viewer should immediately know what they're going to learn. In this video I show you exactly how to set up your Instagram Post Covers if you run an educational page, so new visitors instantly understand your page and want to follow.",
+  "points": [
+   "When your post cover needs a title (and when it doesn't)",
+   "How to keep the grid consistent",
+   "Cover styles that work for this type of page",
+   "Mistakes that make a profile look messy"
+  ],
+  "youtubeId": "s99sezWWPNA"
+ },
+ {
+  "slug": "art-creative-username-name",
+  "code": "Art_Creative_01",
+  "module": 10,
+  "title": "Username and Name for Artists & Creatives",
+  "youtubeTitle": "Instagram Username & Name Ideas for Artists & Creatives (Get Found in Search)",
+  "summary": "As an artist, your name is part of the art you're building a reputation around. In this video I show you exactly how to set up your Instagram Username and Name if you run an art or creative page, so new visitors instantly understand your page and want to follow.",
+  "points": [
+   "What makes a username easy to remember and search",
+   "Simple username formulas and real examples",
+   "Mistakes to avoid: symbols, dots and long names",
+   "How to use the Name field to appear in Instagram search"
+  ],
+  "youtubeId": "GbmfPfz9e7c"
+ },
+ {
+  "slug": "art-creative-profile-picture",
+  "code": "Art_Creative_02",
+  "module": 10,
+  "title": "Profile Picture for Artists & Creatives",
+  "youtubeTitle": "The Best Instagram Profile Picture for Artists & Creatives",
+  "summary": "Your profile picture should feel like your art before anyone even sees your work. In this video I show you exactly how to set up your Instagram Profile Picture if you run an art or creative page, so new visitors instantly understand your page and want to follow.",
+  "points": [
+   "What your profile picture needs to say in one second",
+   "The strongest options for this type of page",
+   "Photo, light and background tips",
+   "Common profile picture mistakes"
+  ],
+  "youtubeId": "hw86LW7VymM"
+ },
+ {
+  "slug": "art-creative-bio",
+  "code": "Art_Creative_03",
+  "module": 10,
+  "title": "Bio for Artists & Creatives",
+  "youtubeTitle": "How to Write the Perfect Instagram Bio for Artists & Creatives",
+  "summary": "An artist's Bio doesn't need to sound like a business brochure. In this video I show you exactly how to set up your Instagram Bio if you run an art or creative page, so new visitors instantly understand your page and want to follow.",
+  "points": [
+   "The structure of a bio that makes people stay",
+   "What to include and what to leave out",
+   "Examples you can adapt",
+   "Common bio mistakes"
+  ],
+  "youtubeId": "VLFzxHTqJZs"
+ },
+ {
+  "slug": "art-creative-highlights",
+  "code": "Art_Creative_04",
+  "module": 10,
+  "title": "Highlights for Artists & Creatives",
+  "youtubeTitle": "Instagram Highlights Ideas for Artists & Creatives (What to Include)",
+  "summary": "Highlights are where people can discover the artist behind the artwork. In this video I show you exactly how to set up your Instagram Highlights if you run an art or creative page, so new visitors instantly understand your page and want to follow.",
+  "points": [
+   "Which Highlights every page of this type needs",
+   "How to organize them so visitors keep exploring",
+   "Highlights that build trust",
+   "Cover and order tips"
+  ],
+  "youtubeId": "c8_kJ_HevNc"
+ },
+ {
+  "slug": "art-creative-post-covers",
+  "code": "Art_Creative_05",
+  "module": 10,
+  "title": "Post Covers for Artists & Creatives",
+  "youtubeTitle": "Instagram Post Covers for Artists & Creatives: Make Your Grid Look Professional",
+  "summary": "Artists usually attract people who notice details — which means a messy grid works against you. In this video I show you exactly how to set up your Instagram Post Covers if you run an art or creative page, so new visitors instantly understand your page and want to follow.",
+  "points": [
+   "When your post cover needs a title (and when it doesn't)",
+   "How to keep the grid consistent",
+   "Cover styles that work for this type of page",
+   "Mistakes that make a profile look messy"
+  ],
+  "youtubeId": "6ZpK4cvJBqg"
+ },
+ {
+  "slug": "comedy-entertainment-username-name",
+  "code": "Comedy_Entertainment_01",
+  "module": 10,
+  "title": "Username and Name for Comedy Creators",
+  "youtubeTitle": "Instagram Username & Name Ideas for Comedy Creators (Get Found in Search)",
+  "summary": "If people laugh at your video but can't remember your name, you're building the content — not the brand. In this video I show you exactly how to set up your Instagram Username and Name if you run a comedy page, so new visitors instantly understand your page and want to follow.",
+  "points": [
+   "What makes a username easy to remember and search",
+   "Simple username formulas and real examples",
+   "Mistakes to avoid: symbols, dots and long names",
+   "How to use the Name field to appear in Instagram search"
+  ],
+  "youtubeId": "Mpf7vZO7ja4"
+ },
+ {
+  "slug": "comedy-entertainment-profile-picture",
+  "code": "Comedy_Entertainment_02",
+  "module": 10,
+  "title": "Profile Picture for Comedy Creators",
+  "youtubeTitle": "The Best Instagram Profile Picture for Comedy Creators",
+  "summary": "There's one simple test for a comedy profile picture: does it make people smile? In this video I show you exactly how to set up your Instagram Profile Picture if you run a comedy page, so new visitors instantly understand your page and want to follow.",
+  "points": [
+   "What your profile picture needs to say in one second",
+   "The strongest options for this type of page",
+   "Photo, light and background tips",
+   "Common profile picture mistakes"
+  ],
+  "youtubeId": "b3E5HbGrWSI"
+ },
+ {
+  "slug": "comedy-entertainment-bio",
+  "code": "Comedy_Entertainment_03",
+  "module": 10,
+  "title": "Bio for Comedy Creators",
+  "youtubeTitle": "How to Write the Perfect Instagram Bio for Comedy Creators",
+  "summary": "Comedy pages have something most businesses don't have: you don't need to prove anything in your Bio. In this video I show you exactly how to set up your Instagram Bio if you run a comedy page, so new visitors instantly understand your page and want to follow.",
+  "points": [
+   "The structure of a bio that makes people stay",
+   "What to include and what to leave out",
+   "Examples you can adapt",
+   "Common bio mistakes"
+  ],
+  "youtubeId": "Dzmqce5SQSE"
+ },
+ {
+  "slug": "comedy-entertainment-highlights",
+  "code": "Comedy_Entertainment_04",
+  "module": 10,
+  "title": "Highlights for Comedy Creators",
+  "youtubeTitle": "Instagram Highlights Ideas for Comedy Creators (What to Include)",
+  "summary": "For comedy creators, Highlights should extend the personality people already see in your videos. In this video I show you exactly how to set up your Instagram Highlights if you run a comedy page, so new visitors instantly understand your page and want to follow.",
+  "points": [
+   "Which Highlights every page of this type needs",
+   "How to organize them so visitors keep exploring",
+   "Highlights that build trust",
+   "Cover and order tips"
+  ],
+  "youtubeId": "G_O3_oiO7mo"
+ },
+ {
+  "slug": "comedy-entertainment-post-covers",
+  "code": "Comedy_Entertainment_05",
+  "module": 10,
+  "title": "Post Covers for Comedy Creators",
+  "youtubeTitle": "Instagram Post Covers for Comedy Creators: Make Your Grid Look Professional",
+  "summary": "A comedy cover has one job: make me curious enough to tap. In this video I show you exactly how to set up your Instagram Post Covers if you run a comedy page, so new visitors instantly understand your page and want to follow.",
+  "points": [
+   "When your post cover needs a title (and when it doesn't)",
+   "How to keep the grid consistent",
+   "Cover styles that work for this type of page",
+   "Mistakes that make a profile look messy"
+  ],
+  "youtubeId": "J4gW2WnL8GI"
+ },
+ {
+  "slug": "facts-information-username-name",
+  "code": "Facts_Information_01",
+  "module": 10,
+  "title": "Username and Name for Facts Pages",
+  "youtubeTitle": "Instagram Username & Name Ideas for Facts Pages (Get Found in Search)",
+  "summary": "For a Facts page, your username depends on one thing: are you the face of the page or not? In this video I show you exactly how to set up your Instagram Username and Name if you run a facts page, so new visitors instantly understand your page and want to follow.",
+  "points": [
+   "What makes a username easy to remember and search",
+   "Simple username formulas and real examples",
+   "Mistakes to avoid: symbols, dots and long names",
+   "How to use the Name field to appear in Instagram search"
+  ],
+  "youtubeId": "cGEBmMD8SE8"
+ },
+ {
+  "slug": "facts-information-profile-picture",
+  "code": "Facts_Information_02",
+  "module": 10,
+  "title": "Profile Picture for Facts Pages",
+  "youtubeTitle": "The Best Instagram Profile Picture for Facts Pages",
+  "summary": "Someone should understand the theme of a Facts page from one tiny picture. In this video I show you exactly how to set up your Instagram Profile Picture if you run a facts page, so new visitors instantly understand your page and want to follow.",
+  "points": [
+   "What your profile picture needs to say in one second",
+   "The strongest options for this type of page",
+   "Photo, light and background tips",
+   "Common profile picture mistakes"
+  ],
+  "youtubeId": "FuhsN7DdVA8"
+ },
+ {
+  "slug": "facts-information-bio",
+  "code": "Facts_Information_03",
+  "module": 10,
+  "title": "Bio for Facts Pages",
+  "youtubeTitle": "How to Write the Perfect Instagram Bio for Facts Pages",
+  "summary": "Don't write the Bio of a Facts page like a table of contents. Write it like a movie trailer. In this video I show you exactly how to set up your Instagram Bio if you run a facts page, so new visitors instantly understand your page and want to follow.",
+  "points": [
+   "The structure of a bio that makes people stay",
+   "What to include and what to leave out",
+   "Examples you can adapt",
+   "Common bio mistakes"
+  ],
+  "youtubeId": "LtQw4CDZhMY"
+ },
+ {
+  "slug": "facts-information-highlights",
+  "code": "Facts_Information_04",
+  "module": 10,
+  "title": "Highlights for Facts Pages",
+  "youtubeTitle": "Instagram Highlights Ideas for Facts Pages (What to Include)",
+  "summary": "Facts pages have endless content, so your Highlights should organize the chaos. In this video I show you exactly how to set up your Instagram Highlights if you run a facts page, so new visitors instantly understand your page and want to follow.",
+  "points": [
+   "Which Highlights every page of this type needs",
+   "How to organize them so visitors keep exploring",
+   "Highlights that build trust",
+   "Cover and order tips"
+  ],
+  "youtubeId": "Mlx2dAk01Qs"
+ },
+ {
+  "slug": "facts-information-post-covers",
+  "code": "Facts_Information_05",
+  "module": 10,
+  "title": "Post Covers for Facts Pages",
+  "youtubeTitle": "Instagram Post Covers for Facts Pages: Make Your Grid Look Professional",
+  "summary": "Facts pages are different because every post can be about a completely different subject. In this video I show you exactly how to set up your Instagram Post Covers if you run a facts page, so new visitors instantly understand your page and want to follow.",
+  "points": [
+   "When your post cover needs a title (and when it doesn't)",
+   "How to keep the grid consistent",
+   "Cover styles that work for this type of page",
+   "Mistakes that make a profile look messy"
+  ],
+  "youtubeId": "XawxQBwpgtg"
+ },
+ {
   "slug": "explore-path",
   "code": "L11_01",
   "module": 11,
@@ -546,546 +1086,6 @@ export const youtubeLessons:YouTubeLesson[] = [
    "The final Story framework"
   ],
   "youtubeId": null
- },
- {
-  "slug": "online-shops-username-name",
-  "code": "Online_Shops_01",
-  "module": 24,
-  "title": "Username and Name for Online Shops",
-  "youtubeTitle": "Instagram Username & Name Ideas for Online Shops (Get Found in Search)",
-  "summary": "If people can't remember your shop's name, they can't come back and buy from you. In this video I show you exactly how to set up your Instagram Username and Name if you run an online shop, so new visitors instantly understand your page and want to follow.",
-  "points": [
-   "What makes a username easy to remember and search",
-   "Simple username formulas and real examples",
-   "Mistakes to avoid: symbols, dots and long names",
-   "How to use the Name field to appear in Instagram search"
-  ],
-  "youtubeId": "Idp3qcH29Yw"
- },
- {
-  "slug": "online-shops-profile-picture",
-  "code": "Online_Shops_02",
-  "module": 25,
-  "title": "Profile Picture for Online Shops",
-  "youtubeTitle": "The Best Instagram Profile Picture for Online Shops",
-  "summary": "Someone should understand what you sell before they even read your Bio. In this video I show you exactly how to set up your Instagram Profile Picture if you run an online shop, so new visitors instantly understand your page and want to follow.",
-  "points": [
-   "What your profile picture needs to say in one second",
-   "The strongest options for this type of page",
-   "Photo, light and background tips",
-   "Common profile picture mistakes"
-  ],
-  "youtubeId": "G0cYwsVXyhI"
- },
- {
-  "slug": "online-shops-bio",
-  "code": "Online_Shops_03",
-  "module": 26,
-  "title": "Bio for Online Shops",
-  "youtubeTitle": "How to Write the Perfect Instagram Bio for Online Shops",
-  "summary": "Your Bio should make buying from you feel easier — not harder. In this video I show you exactly how to set up your Instagram Bio if you run an online shop, so new visitors instantly understand your page and want to follow.",
-  "points": [
-   "The structure of a bio that makes people stay",
-   "What to include and what to leave out",
-   "Examples you can adapt",
-   "Common bio mistakes"
-  ],
-  "youtubeId": "Q2ieVhRDdiQ"
- },
- {
-  "slug": "online-shops-highlights",
-  "code": "Online_Shops_04",
-  "module": 27,
-  "title": "Highlights for Online Shops",
-  "youtubeTitle": "Instagram Highlights Ideas for Online Shops (What to Include)",
-  "summary": "Your Highlights should work like the shelves inside your store. In this video I show you exactly how to set up your Instagram Highlights if you run an online shop, so new visitors instantly understand your page and want to follow.",
-  "points": [
-   "Which Highlights every page of this type needs",
-   "How to organize them so visitors keep exploring",
-   "Highlights that build trust",
-   "Cover and order tips"
-  ],
-  "youtubeId": "YIHkK6Yqup8"
- },
- {
-  "slug": "online-shops-post-covers",
-  "code": "Online_Shops_05",
-  "module": 28,
-  "title": "Post Covers for Online Shops",
-  "youtubeTitle": "Instagram Post Covers for Online Shops: Make Your Grid Look Professional",
-  "summary": "For an online shop, your product is usually the cover. In this video I show you exactly how to set up your Instagram Post Covers if you run an online shop, so new visitors instantly understand your page and want to follow.",
-  "points": [
-   "When your post cover needs a title (and when it doesn't)",
-   "How to keep the grid consistent",
-   "Cover styles that work for this type of page",
-   "Mistakes that make a profile look messy"
-  ],
-  "youtubeId": "VOqRv-QGOeo"
- },
- {
-  "slug": "bloggers-username",
-  "code": "Bloggers_01",
-  "module": 29,
-  "title": "Username for Bloggers",
-  "youtubeTitle": "Instagram Username Ideas for Bloggers (Easy to Remember & Find)",
-  "summary": "Your username should make you easier to find — not harder to remember. In this video I show you exactly how to set up your Instagram Username if you run a blog page, so new visitors instantly understand your page and want to follow.",
-  "points": [
-   "What makes a username easy to remember and search",
-   "Simple username formulas and real examples",
-   "Mistakes to avoid: symbols, dots and long names",
-   "How to use the Name field to appear in Instagram search"
-  ],
-  "youtubeId": "S-qoFpt-jMU"
- },
- {
-  "slug": "bloggers-profile-picture",
-  "code": "Bloggers_02",
-  "module": 30,
-  "title": "Profile Picture for Bloggers",
-  "youtubeTitle": "The Best Instagram Profile Picture for Bloggers",
-  "summary": "Before someone reads your Bio or watches a Reel, one of the first things they notice is your profile picture. In this video I show you exactly how to set up your Instagram Profile Picture if you run a blog page, so new visitors instantly understand your page and want to follow.",
-  "points": [
-   "What your profile picture needs to say in one second",
-   "The strongest options for this type of page",
-   "Photo, light and background tips",
-   "Common profile picture mistakes"
-  ],
-  "youtubeId": "xSgbXFOLA1M"
- },
- {
-  "slug": "bloggers-the-name-field",
-  "code": "Bloggers_03",
-  "module": 31,
-  "title": "The Name Field for Bloggers",
-  "youtubeTitle": "The Instagram Name Field: How Bloggers Get Found in Search",
-  "summary": "Your username helps people remember you. In this video I show you exactly how to set up your Instagram Name Field if you run a blog page, so new visitors instantly understand your page and want to follow.",
-  "points": [
-   "Username vs. Name field: the difference",
-   "How Instagram search uses your Name field",
-   "Keywords to add (and what not to repeat)",
-   "Examples you can copy"
-  ],
-  "youtubeId": "NyH3bTSN-Ew"
- },
- {
-  "slug": "bloggers-bio",
-  "code": "Bloggers_04",
-  "module": 32,
-  "title": "Bio for Bloggers",
-  "youtubeTitle": "How to Write the Perfect Instagram Bio for Bloggers",
-  "summary": "Your Bio has one job: quickly tell people why they should stay. In this video I show you exactly how to set up your Instagram Bio if you run a blog page, so new visitors instantly understand your page and want to follow.",
-  "points": [
-   "The structure of a bio that makes people stay",
-   "What to include and what to leave out",
-   "Examples you can adapt",
-   "Common bio mistakes"
-  ],
-  "youtubeId": "ZEwH7SMEIPg"
- },
- {
-  "slug": "bloggers-highlights",
-  "code": "Bloggers_05",
-  "module": 33,
-  "title": "Highlights for Bloggers",
-  "youtubeTitle": "Instagram Highlights Ideas for Bloggers (What to Include)",
-  "summary": "If someone visits your profile and wants to know more about you, where do they usually go next? In this video I show you exactly how to set up your Instagram Highlights if you run a blog page, so new visitors instantly understand your page and want to follow.",
-  "points": [
-   "Which Highlights every page of this type needs",
-   "How to organize them so visitors keep exploring",
-   "Highlights that build trust",
-   "Cover and order tips"
-  ],
-  "youtubeId": "FUrHQN-zax4"
- },
- {
-  "slug": "bloggers-post-covers",
-  "code": "Bloggers_06",
-  "module": 34,
-  "title": "Post Covers for Bloggers",
-  "youtubeTitle": "Instagram Post Covers for Bloggers: Make Your Grid Look Professional",
-  "summary": "Your post covers are the biggest part of your profile storefront. In this video I show you exactly how to set up your Instagram Post Covers if you run a blog page, so new visitors instantly understand your page and want to follow.",
-  "points": [
-   "When your post cover needs a title (and when it doesn't)",
-   "How to keep the grid consistent",
-   "Cover styles that work for this type of page",
-   "Mistakes that make a profile look messy"
-  ],
-  "youtubeId": "I9HaWXHr2Nc"
- },
- {
-  "slug": "service-businesses-username-name",
-  "code": "Service_Businesses_01",
-  "module": 35,
-  "title": "Username and Name for Service Businesses",
-  "youtubeTitle": "Instagram Username & Name Ideas for Service Businesses (Get Found in Search)",
-  "summary": "For a service business, your Instagram name may end up on business cards, signs and advertisements — so don't make it complicated. In this video I show you exactly how to set up your Instagram Username and Name if you run a service business, so new visitors instantly understand your page and want to follow.",
-  "points": [
-   "What makes a username easy to remember and search",
-   "Simple username formulas and real examples",
-   "Mistakes to avoid: symbols, dots and long names",
-   "How to use the Name field to appear in Instagram search"
-  ],
-  "youtubeId": "I4yrxcH8E3g"
- },
- {
-  "slug": "service-businesses-profile-picture",
-  "code": "Service_Businesses_02",
-  "module": 36,
-  "title": "Profile Picture for Service Businesses",
-  "youtubeTitle": "The Best Instagram Profile Picture for Service Businesses",
-  "summary": "When people buy a service, they're not only buying the service — they're trusting the person providing it. In this video I show you exactly how to set up your Instagram Profile Picture if you run a service business, so new visitors instantly understand your page and want to follow.",
-  "points": [
-   "What your profile picture needs to say in one second",
-   "The strongest options for this type of page",
-   "Photo, light and background tips",
-   "Common profile picture mistakes"
-  ],
-  "youtubeId": "mjDtwfCYK_g"
- },
- {
-  "slug": "service-businesses-bio",
-  "code": "Service_Businesses_03",
-  "module": 37,
-  "title": "Bio for Service Businesses",
-  "youtubeTitle": "How to Write the Perfect Instagram Bio for Service Businesses",
-  "summary": "A service-business Bio needs to answer two questions: What do I get here, and why should I trust you? In this video I show you exactly how to set up your Instagram Bio if you run a service business, so new visitors instantly understand your page and want to follow.",
-  "points": [
-   "The structure of a bio that makes people stay",
-   "What to include and what to leave out",
-   "Examples you can adapt",
-   "Common bio mistakes"
-  ],
-  "youtubeId": "lTj_uO70LdE"
- },
- {
-  "slug": "service-businesses-highlights",
-  "code": "Service_Businesses_04",
-  "module": 38,
-  "title": "Highlights for Service Businesses",
-  "youtubeTitle": "Instagram Highlights Ideas for Service Businesses (What to Include)",
-  "summary": "If you're selling a service, your Highlights need to remove doubt before the customer ever sends you a message. In this video I show you exactly how to set up your Instagram Highlights if you run a service business, so new visitors instantly understand your page and want to follow.",
-  "points": [
-   "Which Highlights every page of this type needs",
-   "How to organize them so visitors keep exploring",
-   "Highlights that build trust",
-   "Cover and order tips"
-  ],
-  "youtubeId": "h0ONlcl9-g4"
- },
- {
-  "slug": "service-businesses-post-covers",
-  "code": "Service_Businesses_05",
-  "module": 39,
-  "title": "Post Covers for Service Businesses",
-  "youtubeTitle": "Instagram Post Covers for Service Businesses: Make Your Grid Look Professional",
-  "summary": "Not every service post needs a title on the cover. In this video I show you exactly how to set up your Instagram Post Covers if you run a service business, so new visitors instantly understand your page and want to follow.",
-  "points": [
-   "When your post cover needs a title (and when it doesn't)",
-   "How to keep the grid consistent",
-   "Cover styles that work for this type of page",
-   "Mistakes that make a profile look messy"
-  ],
-  "youtubeId": "on0xOu9gmuY"
- },
- {
-  "slug": "educational-username-name",
-  "code": "Educational_01",
-  "module": 40,
-  "title": "Username and Name for Educational Pages",
-  "youtubeTitle": "Instagram Username & Name Ideas for Educational Pages (Get Found in Search)",
-  "summary": "If you're selling knowledge, people need to trust the person behind the knowledge. In this video I show you exactly how to set up your Instagram Username and Name if you run an educational page, so new visitors instantly understand your page and want to follow.",
-  "points": [
-   "What makes a username easy to remember and search",
-   "Simple username formulas and real examples",
-   "Mistakes to avoid: symbols, dots and long names",
-   "How to use the Name field to appear in Instagram search"
-  ],
-  "youtubeId": "P3Q0S03qvuI"
- },
- {
-  "slug": "educational-profile-picture",
-  "code": "Educational_02",
-  "module": 41,
-  "title": "Profile Picture for Educational Pages",
-  "youtubeTitle": "The Best Instagram Profile Picture for Educational Pages",
-  "summary": "Your profile picture should make people think: “I can trust this person to teach me.” In this video I show you exactly how to set up your Instagram Profile Picture if you run an educational page, so new visitors instantly understand your page and want to follow.",
-  "points": [
-   "What your profile picture needs to say in one second",
-   "The strongest options for this type of page",
-   "Photo, light and background tips",
-   "Common profile picture mistakes"
-  ],
-  "youtubeId": "tb8G2ljYrFI"
- },
- {
-  "slug": "educational-bio",
-  "code": "Educational_03",
-  "module": 42,
-  "title": "Bio for Educational Pages",
-  "youtubeTitle": "How to Write the Perfect Instagram Bio for Educational Pages",
-  "summary": "Every educational Bio should answer two questions immediately: What will I learn, and why should I learn it from you? In this video I show you exactly how to set up your Instagram Bio if you run an educational page, so new visitors instantly understand your page and want to follow.",
-  "points": [
-   "The structure of a bio that makes people stay",
-   "What to include and what to leave out",
-   "Examples you can adapt",
-   "Common bio mistakes"
-  ],
-  "youtubeId": "HyPZ9vVvIfs"
- },
- {
-  "slug": "educational-highlights",
-  "code": "Educational_04",
-  "module": 43,
-  "title": "Highlights for Educational Pages",
-  "youtubeTitle": "Instagram Highlights Ideas for Educational Pages (What to Include)",
-  "summary": "Your Highlights can answer questions before your audience even asks them. In this video I show you exactly how to set up your Instagram Highlights if you run an educational page, so new visitors instantly understand your page and want to follow.",
-  "points": [
-   "Which Highlights every page of this type needs",
-   "How to organize them so visitors keep exploring",
-   "Highlights that build trust",
-   "Cover and order tips"
-  ],
-  "youtubeId": "TbQ7zT_K6cA"
- },
- {
-  "slug": "educational-post-covers",
-  "code": "Educational_05",
-  "module": 44,
-  "title": "Post Covers for Educational Pages",
-  "youtubeTitle": "Instagram Post Covers for Educational Pages: Make Your Grid Look Professional",
-  "summary": "Educational covers have one major advantage: the viewer should immediately know what they're going to learn. In this video I show you exactly how to set up your Instagram Post Covers if you run an educational page, so new visitors instantly understand your page and want to follow.",
-  "points": [
-   "When your post cover needs a title (and when it doesn't)",
-   "How to keep the grid consistent",
-   "Cover styles that work for this type of page",
-   "Mistakes that make a profile look messy"
-  ],
-  "youtubeId": "s99sezWWPNA"
- },
- {
-  "slug": "art-creative-username-name",
-  "code": "Art_Creative_01",
-  "module": 45,
-  "title": "Username and Name for Artists & Creatives",
-  "youtubeTitle": "Instagram Username & Name Ideas for Artists & Creatives (Get Found in Search)",
-  "summary": "As an artist, your name is part of the art you're building a reputation around. In this video I show you exactly how to set up your Instagram Username and Name if you run an art or creative page, so new visitors instantly understand your page and want to follow.",
-  "points": [
-   "What makes a username easy to remember and search",
-   "Simple username formulas and real examples",
-   "Mistakes to avoid: symbols, dots and long names",
-   "How to use the Name field to appear in Instagram search"
-  ],
-  "youtubeId": "GbmfPfz9e7c"
- },
- {
-  "slug": "art-creative-profile-picture",
-  "code": "Art_Creative_02",
-  "module": 46,
-  "title": "Profile Picture for Artists & Creatives",
-  "youtubeTitle": "The Best Instagram Profile Picture for Artists & Creatives",
-  "summary": "Your profile picture should feel like your art before anyone even sees your work. In this video I show you exactly how to set up your Instagram Profile Picture if you run an art or creative page, so new visitors instantly understand your page and want to follow.",
-  "points": [
-   "What your profile picture needs to say in one second",
-   "The strongest options for this type of page",
-   "Photo, light and background tips",
-   "Common profile picture mistakes"
-  ],
-  "youtubeId": "hw86LW7VymM"
- },
- {
-  "slug": "art-creative-bio",
-  "code": "Art_Creative_03",
-  "module": 47,
-  "title": "Bio for Artists & Creatives",
-  "youtubeTitle": "How to Write the Perfect Instagram Bio for Artists & Creatives",
-  "summary": "An artist's Bio doesn't need to sound like a business brochure. In this video I show you exactly how to set up your Instagram Bio if you run an art or creative page, so new visitors instantly understand your page and want to follow.",
-  "points": [
-   "The structure of a bio that makes people stay",
-   "What to include and what to leave out",
-   "Examples you can adapt",
-   "Common bio mistakes"
-  ],
-  "youtubeId": "VLFzxHTqJZs"
- },
- {
-  "slug": "art-creative-highlights",
-  "code": "Art_Creative_04",
-  "module": 48,
-  "title": "Highlights for Artists & Creatives",
-  "youtubeTitle": "Instagram Highlights Ideas for Artists & Creatives (What to Include)",
-  "summary": "Highlights are where people can discover the artist behind the artwork. In this video I show you exactly how to set up your Instagram Highlights if you run an art or creative page, so new visitors instantly understand your page and want to follow.",
-  "points": [
-   "Which Highlights every page of this type needs",
-   "How to organize them so visitors keep exploring",
-   "Highlights that build trust",
-   "Cover and order tips"
-  ],
-  "youtubeId": "c8_kJ_HevNc"
- },
- {
-  "slug": "art-creative-post-covers",
-  "code": "Art_Creative_05",
-  "module": 49,
-  "title": "Post Covers for Artists & Creatives",
-  "youtubeTitle": "Instagram Post Covers for Artists & Creatives: Make Your Grid Look Professional",
-  "summary": "Artists usually attract people who notice details — which means a messy grid works against you. In this video I show you exactly how to set up your Instagram Post Covers if you run an art or creative page, so new visitors instantly understand your page and want to follow.",
-  "points": [
-   "When your post cover needs a title (and when it doesn't)",
-   "How to keep the grid consistent",
-   "Cover styles that work for this type of page",
-   "Mistakes that make a profile look messy"
-  ],
-  "youtubeId": "6ZpK4cvJBqg"
- },
- {
-  "slug": "comedy-entertainment-username-name",
-  "code": "Comedy_Entertainment_01",
-  "module": 50,
-  "title": "Username and Name for Comedy Creators",
-  "youtubeTitle": "Instagram Username & Name Ideas for Comedy Creators (Get Found in Search)",
-  "summary": "If people laugh at your video but can't remember your name, you're building the content — not the brand. In this video I show you exactly how to set up your Instagram Username and Name if you run a comedy page, so new visitors instantly understand your page and want to follow.",
-  "points": [
-   "What makes a username easy to remember and search",
-   "Simple username formulas and real examples",
-   "Mistakes to avoid: symbols, dots and long names",
-   "How to use the Name field to appear in Instagram search"
-  ],
-  "youtubeId": "Mpf7vZO7ja4"
- },
- {
-  "slug": "comedy-entertainment-profile-picture",
-  "code": "Comedy_Entertainment_02",
-  "module": 51,
-  "title": "Profile Picture for Comedy Creators",
-  "youtubeTitle": "The Best Instagram Profile Picture for Comedy Creators",
-  "summary": "There's one simple test for a comedy profile picture: does it make people smile? In this video I show you exactly how to set up your Instagram Profile Picture if you run a comedy page, so new visitors instantly understand your page and want to follow.",
-  "points": [
-   "What your profile picture needs to say in one second",
-   "The strongest options for this type of page",
-   "Photo, light and background tips",
-   "Common profile picture mistakes"
-  ],
-  "youtubeId": "b3E5HbGrWSI"
- },
- {
-  "slug": "comedy-entertainment-bio",
-  "code": "Comedy_Entertainment_03",
-  "module": 52,
-  "title": "Bio for Comedy Creators",
-  "youtubeTitle": "How to Write the Perfect Instagram Bio for Comedy Creators",
-  "summary": "Comedy pages have something most businesses don't have: you don't need to prove anything in your Bio. In this video I show you exactly how to set up your Instagram Bio if you run a comedy page, so new visitors instantly understand your page and want to follow.",
-  "points": [
-   "The structure of a bio that makes people stay",
-   "What to include and what to leave out",
-   "Examples you can adapt",
-   "Common bio mistakes"
-  ],
-  "youtubeId": "Dzmqce5SQSE"
- },
- {
-  "slug": "comedy-entertainment-highlights",
-  "code": "Comedy_Entertainment_04",
-  "module": 53,
-  "title": "Highlights for Comedy Creators",
-  "youtubeTitle": "Instagram Highlights Ideas for Comedy Creators (What to Include)",
-  "summary": "For comedy creators, Highlights should extend the personality people already see in your videos. In this video I show you exactly how to set up your Instagram Highlights if you run a comedy page, so new visitors instantly understand your page and want to follow.",
-  "points": [
-   "Which Highlights every page of this type needs",
-   "How to organize them so visitors keep exploring",
-   "Highlights that build trust",
-   "Cover and order tips"
-  ],
-  "youtubeId": "G_O3_oiO7mo"
- },
- {
-  "slug": "comedy-entertainment-post-covers",
-  "code": "Comedy_Entertainment_05",
-  "module": 54,
-  "title": "Post Covers for Comedy Creators",
-  "youtubeTitle": "Instagram Post Covers for Comedy Creators: Make Your Grid Look Professional",
-  "summary": "A comedy cover has one job: make me curious enough to tap. In this video I show you exactly how to set up your Instagram Post Covers if you run a comedy page, so new visitors instantly understand your page and want to follow.",
-  "points": [
-   "When your post cover needs a title (and when it doesn't)",
-   "How to keep the grid consistent",
-   "Cover styles that work for this type of page",
-   "Mistakes that make a profile look messy"
-  ],
-  "youtubeId": "J4gW2WnL8GI"
- },
- {
-  "slug": "facts-information-username-name",
-  "code": "Facts_Information_01",
-  "module": 55,
-  "title": "Username and Name for Facts Pages",
-  "youtubeTitle": "Instagram Username & Name Ideas for Facts Pages (Get Found in Search)",
-  "summary": "For a Facts page, your username depends on one thing: are you the face of the page or not? In this video I show you exactly how to set up your Instagram Username and Name if you run a facts page, so new visitors instantly understand your page and want to follow.",
-  "points": [
-   "What makes a username easy to remember and search",
-   "Simple username formulas and real examples",
-   "Mistakes to avoid: symbols, dots and long names",
-   "How to use the Name field to appear in Instagram search"
-  ],
-  "youtubeId": "cGEBmMD8SE8"
- },
- {
-  "slug": "facts-information-profile-picture",
-  "code": "Facts_Information_02",
-  "module": 56,
-  "title": "Profile Picture for Facts Pages",
-  "youtubeTitle": "The Best Instagram Profile Picture for Facts Pages",
-  "summary": "Someone should understand the theme of a Facts page from one tiny picture. In this video I show you exactly how to set up your Instagram Profile Picture if you run a facts page, so new visitors instantly understand your page and want to follow.",
-  "points": [
-   "What your profile picture needs to say in one second",
-   "The strongest options for this type of page",
-   "Photo, light and background tips",
-   "Common profile picture mistakes"
-  ],
-  "youtubeId": "FuhsN7DdVA8"
- },
- {
-  "slug": "facts-information-bio",
-  "code": "Facts_Information_03",
-  "module": 57,
-  "title": "Bio for Facts Pages",
-  "youtubeTitle": "How to Write the Perfect Instagram Bio for Facts Pages",
-  "summary": "Don't write the Bio of a Facts page like a table of contents. Write it like a movie trailer. In this video I show you exactly how to set up your Instagram Bio if you run a facts page, so new visitors instantly understand your page and want to follow.",
-  "points": [
-   "The structure of a bio that makes people stay",
-   "What to include and what to leave out",
-   "Examples you can adapt",
-   "Common bio mistakes"
-  ],
-  "youtubeId": "LtQw4CDZhMY"
- },
- {
-  "slug": "facts-information-highlights",
-  "code": "Facts_Information_04",
-  "module": 58,
-  "title": "Highlights for Facts Pages",
-  "youtubeTitle": "Instagram Highlights Ideas for Facts Pages (What to Include)",
-  "summary": "Facts pages have endless content, so your Highlights should organize the chaos. In this video I show you exactly how to set up your Instagram Highlights if you run a facts page, so new visitors instantly understand your page and want to follow.",
-  "points": [
-   "Which Highlights every page of this type needs",
-   "How to organize them so visitors keep exploring",
-   "Highlights that build trust",
-   "Cover and order tips"
-  ],
-  "youtubeId": "Mlx2dAk01Qs"
- },
- {
-  "slug": "facts-information-post-covers",
-  "code": "Facts_Information_05",
-  "module": 59,
-  "title": "Post Covers for Facts Pages",
-  "youtubeTitle": "Instagram Post Covers for Facts Pages: Make Your Grid Look Professional",
-  "summary": "Facts pages are different because every post can be about a completely different subject. In this video I show you exactly how to set up your Instagram Post Covers if you run a facts page, so new visitors instantly understand your page and want to follow.",
-  "points": [
-   "When your post cover needs a title (and when it doesn't)",
-   "How to keep the grid consistent",
-   "Cover styles that work for this type of page",
-   "Mistakes that make a profile look messy"
-  ],
-  "youtubeId": "XawxQBwpgtg"
  }
 ];
 export const publishedYouTubeLessons = youtubeLessons.filter(l => l.youtubeId);
