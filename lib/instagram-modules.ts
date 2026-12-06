@@ -223,6 +223,34 @@ export const instagramModules:{title:string;lessons:LessonVideo[]}[] = [
         "videoUrl": null
       }
     ]
+  },
+  {
+    "title": "Profile Optimization: Online Shops",
+    "lessons": []
+  },
+  {
+    "title": "Profile Optimization: Bloggers",
+    "lessons": []
+  },
+  {
+    "title": "Profile Optimization: Service Businesses",
+    "lessons": []
+  },
+  {
+    "title": "Profile Optimization: Educational Pages",
+    "lessons": []
+  },
+  {
+    "title": "Profile Optimization: Artists & Creatives",
+    "lessons": []
+  },
+  {
+    "title": "Profile Optimization: Comedy Creators",
+    "lessons": []
+  },
+  {
+    "title": "Profile Optimization: Facts Pages",
+    "lessons": []
   }
 ];
 
