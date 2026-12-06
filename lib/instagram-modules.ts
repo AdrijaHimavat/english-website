@@ -223,36 +223,10 @@ export const instagramModules:{title:string;lessons:LessonVideo[]}[] = [
         "videoUrl": null
       }
     ]
-  },
-  {
-    "title": "Profile Optimization: Online Shops",
-    "lessons": []
-  },
-  {
-    "title": "Profile Optimization: Bloggers",
-    "lessons": []
-  },
-  {
-    "title": "Profile Optimization: Service Businesses",
-    "lessons": []
-  },
-  {
-    "title": "Profile Optimization: Educational Pages",
-    "lessons": []
-  },
-  {
-    "title": "Profile Optimization: Artists & Creatives",
-    "lessons": []
-  },
-  {
-    "title": "Profile Optimization: Comedy Creators",
-    "lessons": []
-  },
-  {
-    "title": "Profile Optimization: Facts Pages",
-    "lessons": []
   }
 ];
 
+// Topics after the planned list (one per Profile Optimization video) are added from the lesson data.
+youtubeLessons.forEach(l=>{while(instagramModules.length<l.module)instagramModules.push({title:l.title,lessons:[]})});
 // Topics covered by the YouTube lessons list their real lessons.
 instagramModules.forEach((m,i)=>{const ls=youtubeLessons.filter(l=>l.module===i+1);if(ls.length)m.lessons=ls.map(l=>({title:l.title,videoUrl:l.youtubeId?`https://www.youtube.com/watch?v=${l.youtubeId}`:null}))});
