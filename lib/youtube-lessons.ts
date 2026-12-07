@@ -648,7 +648,7 @@ export const youtubeLessons:YouTubeLesson[] = [
    "Designing your content around the signals",
    "Why a strong hook reduces early skipping"
   ],
-  "youtubeId": null
+  "youtubeId": "BXExX87sR1Y"
  },
  {
   "slug": "building-your-content-strategy",
@@ -664,7 +664,7 @@ export const youtubeLessons:YouTubeLesson[] = [
    "Respecting the viewer's time",
    "Turning content creation into a system"
   ],
-  "youtubeId": null
+  "youtubeId": "xtjT0gi42_M"
  },
  {
   "slug": "choosing-the-right-content-strategy-for-your-page",
@@ -681,7 +681,7 @@ export const youtubeLessons:YouTubeLesson[] = [
    "Educational and facts & information pages",
    "Service businesses"
   ],
-  "youtubeId": null
+  "youtubeId": "KbJWg3klFUs"
  },
  {
   "slug": "choosing-your-execution-style",
