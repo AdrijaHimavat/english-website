@@ -73,14 +73,23 @@ export default function Home() {
               </span>
             </div>
           </div>
-          <div className="gm-intro-feature">
-            <div className="gm-intro-feature-top"><span className="gm-live-dot"/> MEET YOUR INSTRUCTOR <span>FREE COURSE PREVIEW</span></div>
-            <div className="gm-intro-video-frame gm-intro-video-player"><iframe title="Play the Instagram Course introduction" src="https://www.youtube-nocookie.com/embed/0V2_qUQSuwg?rel=0" loading="lazy" allow="autoplay; fullscreen" allowFullScreen /></div>
-            <div className="gm-intro-feature-bottom">
-              <div><span className="eyebrow">START HERE · LESSON 01</span><strong>See what you’ll learn, directly from your instructor.</strong></div>
-              <Link href="/courses" className="gm-intro-course-link">Explore Course <ArrowUpRight size={18}/></Link>
+          <Link href="/courses#intro" className="gm-intro-feature gm-course-card" aria-label="See the Instagram course details and watch the introduction">
+            <div className="gm-intro-feature-top"><span className="gm-live-dot"/> THE INSTAGRAM COURSE <span>FREE</span></div>
+            <div className="gm-course-card-body">
+              <span className="gm-course-card-icon"><BookOpen size={26}/></span>
+              <strong>Everything you need to grow on Instagram, in one clear path.</strong>
+              <ul>
+                <li><Check size={15}/> Set up and protect your account the right way</li>
+                <li><Check size={15}/> Understand how the algorithm really works</li>
+                <li><Check size={15}/> Plan content, Reels and Stories that get seen</li>
+                <li><Check size={15}/> Grow your first real, engaged followers</li>
+              </ul>
             </div>
-          </div>
+            <div className="gm-intro-feature-bottom">
+              <div><span className="eyebrow">START HERE · INTRODUCTION</span><strong>See the course details and watch the intro video.</strong></div>
+              <span className="gm-intro-course-link">View Course <ArrowUpRight size={18}/></span>
+            </div>
+          </Link>
         </div>
       </section>
       <div className="promise-strip">
