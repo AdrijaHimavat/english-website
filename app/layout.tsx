@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Header } from "@/components/header";
 import {serverSupabase} from "@/lib/supabase-server";
 import { Footer } from "@/components/footer";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://growme.blog";
 export const metadata: Metadata = {
@@ -46,6 +47,7 @@ export default async function RootLayout({
         <Header studentName={studentName} />
         <main id="main">{children}</main>
         <Footer />
+        <Analytics />
       </body>
     </html>
   );
