@@ -28,7 +28,7 @@ export default async function AdminMembers({searchParams}: {searchParams: Promis
   const view = (await searchParams).view === "studio" ? "studio" : "all";
   const sb = await serverSupabase();
   const {data: {user}} = await sb.auth.getUser();
-  if (!user) redirect("/auth?next=/admin/emails");
+  if (!user) redirect(view === "studio" ? "/auth?next=%2Fadmin%2Femails%3Fview%3Dstudio" : "/auth?next=/admin/emails");
   const [{data, error}, {data: actData}, {data: salesData}] = await Promise.all([sb.rpc("admin_people"), sb.rpc("admin_studio_activity"), sb.rpc("admin_gumroad_sales")]);
   const sales = (salesData || []) as GumroadSaleRow[];
   const paidSales = sales.filter((x) => !x.refunded_at && (x.price_cents ?? 0) > 0);
