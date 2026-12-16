@@ -3602,3 +3602,17 @@ a.gm-course-card:focus-visible{outline:3px solid #7c5cf2;outline-offset:4px}
 .gm-course-intro-head p{margin:0;color:#5f5684}
 .gm-course-intro .gm-intro-video-frame{border-radius:18px;box-shadow:0 24px 60px rgba(41,32,79,.16)}
 @media(prefers-reduced-motion:reduce){a.gm-course-card,a.gm-course-card:hover{transition:none;transform:none}}
+
+/* Keep each Grow Me navigation label together. */
+.site-header .desktop-nav { margin-left:0; gap:clamp(2px,calc(5vw - 54px),18px); flex-wrap:nowrap }
+.site-header .desktop-nav > a { white-space:nowrap; flex:none; padding-inline:clamp(6px,calc(3vw - 27px),12px) }
+.site-header .header-actions .desktop-cta {white-space:nowrap}
+.site-header .gm-account-label {display:block;max-width:112px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.site-header .mobile-navigation a {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (min-width:601px) and (max-width:1119px){
+ .site-header .desktop-nav {display:none}
+ .site-header .mobile-menu {display:grid;place-items:center}
+ .site-header .mobile-navigation {display:flex;flex-direction:column;position:absolute;left:0;right:0;z-index:50;padding:10px 24px 18px;background:#fffaff;box-shadow:0 10px 18px #314b2a12}
+ .site-header .mobile-navigation a {padding:10px 0}
+}
+@media(max-width:600px){.site-header .gm-account-label{max-width:80px}}
