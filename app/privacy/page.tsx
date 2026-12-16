@@ -45,7 +45,14 @@ export default function Privacy() {
         When deployed, the hosting provider may process connection information
         such as IP addresses and requested URLs in technical logs. Retention and
         processing depend on the provider and configuration chosen by the site
-        owner. No third-party analytics are configured in this application.
+        owner.
+      </p>
+      <h2>Visitor statistics</h2>
+      <p>
+        We use Vercel Web Analytics to count page views and see which pages,
+        countries, devices and referring sites people come from. It does not
+        use cookies and does not identify individual visitors; it only reports
+        totals.
       </p>
     </div>
   );
