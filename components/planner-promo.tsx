@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, CalendarCheck, Check, Flame, Smartphone, Sparkles } from "lucide-react";
 
-const STUDIO_URL = "https://growme-studio.vercel.app";
+const STUDIO_URL = "https://growme-studio-live-adrija.vercel.app";
 
 const features = [
   { icon: CalendarCheck, title: "Your daily plan", text: "What to post, when to post it, and which stories to share — built for your page and niche." },

@@ -1,4 +1,3 @@
-import {guest} from "@/lib/guest";
 import Link from "next/link";
 import {redirect} from "next/navigation";
 import {ArrowRight, BookOpen, CheckCircle2, Clock3, PlayCircle, RotateCcw, Sparkles, Trophy} from "lucide-react";
@@ -14,11 +13,11 @@ const COURSE = "instagram-growth";
 export default async function MyLearning({searchParams}: {searchParams: Promise<{error?: string}>}) {
   const sb = await serverSupabase();
   const {data: {user}} = await sb.auth.getUser();
-  const local=await guest();
-  const [{data: rows}, {data: watchRows}] = user ? await Promise.all([
+  if (!user) redirect("/auth");
+  const [{data: rows}, {data: watchRows}] = await Promise.all([
     sb.from("lesson_progress").select("lesson_id").eq("user_id", user.id).eq("course_slug", COURSE),
     sb.from("lesson_watch").select("lesson_id,percent").eq("user_id", user.id).eq("course_slug", COURSE),
-  ]) : [{data:local.done},{data:local.rows}] as const;
+  ]);
   const completed = new Set((rows || []).map((r) => r.lesson_id));
   const watched = new Map((watchRows || []).map((r) => [r.lesson_id, r.percent as number]));
   const lessons = releasedLessons.map((l, i) => {
@@ -32,7 +31,7 @@ export default async function MyLearning({searchParams}: {searchParams: Promise<
   const percent = Math.round((doneCount / total) * 100);
   const nextUp = lessons.find((l) => l.status === "progress") || lessons.find((l) => !l.done);
   const modules = [...new Set(lessons.map((l) => l.module))];
-  const name = (user?.user_metadata?.name as string | undefined) || user?.email?.split("@")[0] || "Guest";
+  const name = (user.user_metadata?.name as string | undefined) || user.email?.split("@")[0];
   const q = await searchParams;
 
   return (
@@ -116,7 +115,7 @@ export default async function MyLearning({searchParams}: {searchParams: Promise<
 
         <div className="gm-dash-foot">
           <Link href="/courses" className="button"><BookOpen size={17}/> Full course curriculum</Link>
-          {!user?<Link href="/auth">Guest · Saved in this browser · Sign in</Link>:<form action={signOut}><button type="submit" className="gm-dash-toggle">Sign out</button></form>}
+          <form action={signOut}><button type="submit" className="gm-dash-toggle">Sign out</button></form>
         </div>
       </div>
     </div>

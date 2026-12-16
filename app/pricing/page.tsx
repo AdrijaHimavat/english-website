@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   alternates: {canonical: "/pricing"},
 };
 
-const STUDIO_URL = "https://growme-studio.vercel.app";
+const STUDIO_URL = "https://growme-studio-live-adrija.vercel.app";
 
 const included = [
   {icon: CalendarCheck, title: "A plan for every day", text: "What to post, the best time to post it, and which stories to share, built around your page and niche."},
