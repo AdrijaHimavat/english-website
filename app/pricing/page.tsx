@@ -1,7 +1,7 @@
 import type {Metadata} from "next";
 import Link from "next/link";
 import {ArrowUpRight, CalendarCheck, Check, Flame, RefreshCw, Sparkles, Smartphone} from "lucide-react";
-import {serverSupabase} from "@/lib/supabase-server";
+import {currentUser} from "@/lib/supabase-server";
 import {STUDIO_PRICE, studioCheckoutUrl} from "@/lib/gumroad";
 import "./pricing.css";
 
@@ -32,8 +32,7 @@ const faqs = [
 const fmt = (d: string) => new Date(d).toLocaleDateString("en-GB", {day: "numeric", month: "long", year: "numeric"});
 
 export default async function Pricing() {
-  const sb = await serverSupabase();
-  const {data: {user}} = await sb.auth.getUser();
+  const {sb, user} = await currentUser();
   let activeUntil: string | null = null;
   if (user) {
     const {data} = await sb.from("studio_subscriptions").select("expires_at").eq("user_id", user.id).maybeSingle();

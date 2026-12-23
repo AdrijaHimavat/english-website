@@ -13,7 +13,10 @@ import {
 } from "lucide-react";
 import { Newsletter } from "@/components/newsletter";
 import { PlannerPromo } from "@/components/planner-promo";
-import {PlayCircle} from "lucide-react";
+import { ArticleCard } from "@/components/article-card";
+import { articles } from "@/lib/articles";
+import { releasedLessons } from "@/lib/released-lessons";
+import { instagramModules } from "@/lib/instagram-modules";
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 const homeSchema = {
   "@context": "https://schema.org",
@@ -35,6 +38,14 @@ const homeSchema = {
   ],
 };
 
+const PATH = [
+  { title: "Set up and protect", text: "Menus, settings and security, so your page starts on solid ground." },
+  { title: "Understand the algorithm", text: "How Instagram reads your page and decides who sees it." },
+  { title: "Build your profile", text: "Username, bio, highlights and covers that explain you in seconds." },
+  { title: "Create and grow", text: "Posts, Reels and Stories that bring the right people back." },
+];
+const LATEST = [...articles].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+
 export default function Home() {
   return (
     <>
@@ -44,7 +55,7 @@ export default function Home() {
         <div className="container hero-grid">
           <div className="hero-copy">
             <div className="hero-kicker">
-              <span /> THE MAIN COURSE · GROW ME ACADEMY
+              <span /> FREE INSTAGRAM COURSE
             </div>
             <h1>
               Instagram Growth.
@@ -52,24 +63,23 @@ export default function Home() {
               <em>From Zero, Step by Step.</em>
             </h1>
             <p>
-              Our complete Instagram growth course starts here. Explore the full
-              curriculum, learn the strategy step by step, and watch available
-              video lessons for free.
+              {releasedLessons.length} short video lessons that take you from an empty page to
+              an audience that cares. Watch in order, at your own pace, for free.
             </p>
             <div className="hero-buttons">
               <Link href="/courses" className="button gm-hero-course-cta">
-                EXPLORE THE FULL INSTAGRAM COURSE <ArrowUpRight size={22} />
+                Start the free course <ArrowUpRight size={20} />
               </Link>
               <Link href="/articles" className="text-button">
-                Quick Tips & Free Articles <ArrowRight size={16} />
+                Read free articles <ArrowRight size={16} />
               </Link>
             </div>
             <div className="hero-promise">
               <span>
-                <Check size={14} /> Free introduction · No payment
+                <Check size={14} /> No payment needed
               </span>
               <span>
-                <Check size={14} /> Register free for more lessons
+                <Check size={14} /> Your progress is saved
               </span>
             </div>
           </div>
@@ -107,7 +117,25 @@ export default function Home() {
         </div>
       </div>
       <div className="container home-content">
+        <section className="gm-home-section" aria-labelledby="home-topics">
+          <div className="gm-home-head">
+            <div><span className="eyebrow">INSIDE THE COURSE</span><h2 id="home-topics">A clear path, one topic at a time.</h2></div>
+            <Link href="/courses#curriculum" className="text-button">See all {instagramModules.length} topics <ArrowRight size={16} /></Link>
+          </div>
+          <ol className="gm-path">
+            {PATH.map((p, i) => (
+              <li key={p.title}><b>{i + 1}</b><strong>{p.title}</strong><span>{p.text}</span></li>
+            ))}
+          </ol>
+        </section>
         <PlannerPromo />
+        <section className="gm-home-section" aria-labelledby="home-articles">
+          <div className="gm-home-head">
+            <div><span className="eyebrow">FREE ARTICLES</span><h2 id="home-articles">Quick reads for today.</h2></div>
+            <Link href="/articles" className="text-button">All {articles.length} articles <ArrowRight size={16} /></Link>
+          </div>
+          <div className="article-grid library-grid">{LATEST.map((a) => <ArticleCard key={a.slug} article={a} />)}</div>
+        </section>
         <section className="mission-strip">
           <span className="mission-icon">
             <Sprout size={32} strokeWidth={1.3} />

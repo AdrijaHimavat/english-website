@@ -1,14 +1,15 @@
 import Link from "next/link";
 import {redirect} from "next/navigation";
 import {BookOpen, CalendarDays, Mail, Sparkles} from "lucide-react";
-import {serverSupabase} from "@/lib/supabase-server";
+import {currentUser} from "@/lib/supabase-server";
+import {ServiceNotice} from "@/components/service-notice";
 import {releasedLessons} from "@/lib/released-lessons";
 import {EmailTools, type EmailRow} from "./email-tools";
 import {StudioAccess} from "./studio-access";
 import {StudioActivity, summarize, STATUS_LABEL, type ActivityRow} from "./studio-activity";
 import "../../courses/courses.css";
 
-export const metadata = {title: "Members | Grow Me admin", robots: {index: false}};
+export const metadata = {title: "Members admin", robots: {index: false}};
 export const dynamic = "force-dynamic";
 
 type Person = {
@@ -26,8 +27,8 @@ const fmt = (d: string | null) => (d ? new Date(d).toLocaleDateString("en-GB", {
 
 export default async function AdminMembers({searchParams}: {searchParams: Promise<{view?: string}>}) {
   const view = (await searchParams).view === "studio" ? "studio" : "all";
-  const sb = await serverSupabase();
-  const {data: {user}} = await sb.auth.getUser();
+  const {sb, user, down} = await currentUser();
+  if (down) return <ServiceNotice retry="/admin/emails"/>;
   if (!user) redirect("/auth?next=/admin/emails");
   const [{data, error}, {data: actData}, {data: salesData}] = await Promise.all([sb.rpc("admin_people"), sb.rpc("admin_studio_activity"), sb.rpc("admin_gumroad_sales")]);
   const sales = (salesData || []) as GumroadSaleRow[];
@@ -35,6 +36,7 @@ export default async function AdminMembers({searchParams}: {searchParams: Promis
   const unlinked = sales.filter((x) => !x.applied_at && !x.refunded_at);
   const activity = new Map(((actData || []) as ActivityRow[]).map((a) => [a.user_id, {a, s: summarize(a)}]));
 
+  if (error && error.code !== "42501") return <ServiceNotice retry="/admin/emails"/>;
   if (error) {
     return (
       <div className="course-shell">

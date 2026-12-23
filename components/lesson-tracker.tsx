@@ -33,9 +33,14 @@ export function LessonTracker({slug}: {slug: string}) {
   const [percent, setPercent] = useState(0);
   const [tracking, setTracking] = useState<"youtube" | "manual" | null>(null);
   const [busy, setBusy] = useState(false);
+  const [problem, setProblem] = useState(false);
   const saved = useRef(0);
 
-  useEffect(() => { getLessonState(slug).then((s) => { setState(s); setPercent(s.percent); saved.current = s.percent; }); }, [slug]);
+  useEffect(() => {
+    getLessonState(slug)
+      .then((s) => { setState(s); setPercent((x) => Math.max(x, s.percent)); saved.current = Math.max(saved.current, s.percent); setProblem(!!s.unavailable); })
+      .catch(() => setProblem(true));
+  }, [slug]);
 
   // Track YouTube playback: remember the furthest point watched, auto-complete at 90%.
   useEffect(() => {
@@ -45,17 +50,24 @@ export function LessonTracker({slug}: {slug: string}) {
     if (!frame.src.includes("enablejsapi=1")) frame.src += (frame.src.includes("?") ? "&" : "?") + "enablejsapi=1";
     // The embedded player reports playback through postMessage ("infoDelivery"); we read time and duration from those.
     let current = 0, duration = 0, furthest = 0, sending = false;
-    const record = async (ended = false) => {
+    // Sends the furthest point. If it moved on while we were saving, or a save failed, it goes out again.
+    let retryAt = 0;
+    const flush = async (force = false) => {
+      if (sending || Date.now() < retryAt || furthest <= saved.current) return;
+      if (!force && furthest - saved.current < 10 && furthest < 90) return;
+      sending = true;
+      const p = furthest;
+      const r = await saveWatchProgress(slug, p).catch(() => ({ok: false, completed: false}));
+      sending = false;
+      if (r.ok) saved.current = p; else retryAt = Date.now() + 15000;
+      if (r.completed) setState((s) => (s && !s.completed ? {...s, completed: true, doneCount: s.doneCount + 1} : s));
+      if (r.ok) flush(p < 90 && furthest >= 90);
+    };
+    const record = (ended = false) => {
       if (!duration && !ended) return;
       const p = ended ? 100 : Math.min(100, (current / duration) * 100);
-      if (p <= furthest) return;
-      furthest = p; setPercent((x) => Math.max(x, Math.round(p)));
-      if (!sending && (p - saved.current >= 10 || p >= 90)) {
-        sending = true; saved.current = p;
-        const r = await saveWatchProgress(slug, p).catch(() => ({completed: false}));
-        sending = false;
-        if (r.completed) setState((s) => (s && !s.completed ? {...s, completed: true, doneCount: s.doneCount + 1} : s));
-      }
+      if (p > furthest) { furthest = p; setPercent((x) => Math.max(x, Math.round(p))); }
+      flush(ended);
     };
     const onMessage = (ev: MessageEvent) => {
       if (ev.source !== frame.contentWindow || typeof ev.data !== "string") return;
@@ -67,19 +79,23 @@ export function LessonTracker({slug}: {slug: string}) {
         if (info.playerState === 0) record(true); // 0 = ended
       } catch { /* not a player message */ }
     };
+    // Leaving the page or switching apps: save the last few minutes too.
+    const onHide = () => { if (document.visibilityState === "hidden") flush(true); };
+    document.addEventListener("visibilitychange", onHide);
     window.addEventListener("message", onMessage);
     // Ask the player to start sending updates (same handshake the official API uses).
     let player: YTPlayer | null = null;
     loadYouTubeApi().then(() => { player = new window.YT!.Player(frame, {events: {}}); void player; });
     const hello = setInterval(() => frame.contentWindow?.postMessage(JSON.stringify({event: "listening", id: frame.id || "gm-lesson", channel: "widget"}), "*"), 2000);
-    return () => { window.removeEventListener("message", onMessage); clearInterval(hello); };
+    return () => { window.removeEventListener("message", onMessage); document.removeEventListener("visibilitychange", onHide); clearInterval(hello); flush(true); };
   }, [slug]);
 
   async function toggle() {
     if (!state) return;
     setBusy(true);
     const complete = !state.completed;
-    const r = await setLessonCompleted(slug, complete);
+    const r = await setLessonCompleted(slug, complete).catch(() => ({ok: false}));
+    setProblem(!r.ok);
     if (r.ok) setState({...state, completed: complete, doneCount: state.doneCount + (complete ? 1 : -1)});
     setBusy(false);
   }
@@ -95,7 +111,8 @@ export function LessonTracker({slug}: {slug: string}) {
           <div>
             <strong>{state?.completed ? "Lesson completed" : `Lesson ${index + 1} of ${releasedLessons.length}`}</strong>
             <span>
-              {!state ? "Loading your progress…"
+              {problem ? "We couldn’t reach your account just now. Your saved progress is safe."
+                : !state ? "Loading your progress…"
                 : !state.signedIn ? "Sign in to save your progress automatically."
                 : tracking === "youtube" ? (state.completed ? "Nice work — this lesson is done." : "Completes automatically when you finish the video.")
                 : "Mark it complete when you’ve watched it."}
@@ -106,7 +123,7 @@ export function LessonTracker({slug}: {slug: string}) {
           <button type="button" className={`gm-lt-btn ${state.completed ? "is-done" : ""}`} onClick={toggle} disabled={busy}>
             {state.completed ? "Completed ✓" : "Mark as complete"}
           </button>
-        ) : state ? (
+        ) : state && !state.unavailable ? (
           <Link href={`/auth?next=/courses/instagram-growth/${slug}`} className="gm-lt-btn">Sign in</Link>
         ) : null}
       </div>

@@ -1,7 +1,7 @@
 import {LessonTracker} from "@/components/lesson-tracker";
 import Link from "next/link";
 import {ArrowLeft,ArrowRight,BookOpen,CheckCircle2} from "lucide-react";
-export const metadata={title:"Interaction Techniques | Grow Me",description:"Suggest Signals part four: Interaction Techniques."};
+export const metadata={title:"Interaction Techniques",description:"Suggest Signals part four: Interaction Techniques."};
 export default function Lesson(){
  return <section className="container" style={{padding:"55px 0 100px",maxWidth:980}}>
  <Link href="/courses" style={{display:"inline-flex",alignItems:"center",gap:8}}><ArrowLeft size={16}/> All course topics</Link>

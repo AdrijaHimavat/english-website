@@ -1,4 +1,43 @@
 import Link from "next/link";
-import {authAction} from "./actions";
-export const metadata={title:"Student Account | Grow Me",robots:{index:false}};
-export default async function Auth({searchParams}:{searchParams:Promise<{error?:string;message?:string;mode?:string;next?:string}>}){const q=await searchParams;const signup=q.mode==="signup";const next=typeof q.next==="string"&&(q.next.startsWith("/courses/instagram-growth/")||q.next==="/admin/emails"||q.next==="/pricing")&&!q.next.startsWith("//")?q.next:"";const suffix=next?"&next="+encodeURIComponent(next):"";const message=q.error==="user_already_exists"?"This email already has an account. Please sign in instead.":q.error==="missing_name"?"Please enter your name.":q.error==="invalid_whatsapp"?"Please check your WhatsApp number.":q.error==="invalid_credentials"?"The email or password doesn't match. Check your original password.":q.error?"We couldn't complete that request. Please check your details.":null;return <div className="container" style={{maxWidth:520,padding:"70px 0 110px"}}><span className="eyebrow">GROW ME STUDENT ACCOUNT</span><h1 style={{fontSize:46,margin:"14px 0"}}>{signup?"Create your account":"Welcome back."}</h1>{next.startsWith("/courses/")&&<p style={{padding:"13px 16px",marginBottom:16,background:"#f5edff",color:"#7253a6",borderRadius:12,fontWeight:700}}>Register for free to watch this lesson.</p>}{next==="/pricing"&&<p style={{padding:"13px 16px",marginBottom:16,background:"#f5edff",color:"#7253a6",borderRadius:12,fontWeight:700}}>Your Studio membership will be linked to this account.</p>}<p style={{marginBottom:25,color:"#5f5684"}}>{signup?"Join Grow Me! Create your personal learning space, explore free Instagram lessons, and keep track of your progress.":"Sign in to your existing Grow Me account."}</p><div style={{display:"flex",gap:10,marginBottom:24}}><Link href={"/auth"+(next?"?next="+encodeURIComponent(next):"")} className="button" style={{flex:1,textAlign:"center",background:signup?"#edf2e7":"#2b224e",color:signup?"#2b224e":"#fff"}}>Sign In</Link><Link href={"/auth?mode=signup"+suffix} className="button" style={{flex:1,textAlign:"center",background:signup?"#2b224e":"#edf2e7",color:signup?"#fff":"#2b224e"}}>Create Account</Link></div>{message&&<p role="alert" style={{padding:16,background:"#f9e6e3",marginBottom:17}}>{message}</p>}{q.message&&<p role="status" style={{padding:16,background:"#fff4dd",marginBottom:17}}>Your account was created, but email confirmation is required by Supabase before signing in.</p>}<form action={authAction} style={{display:"grid",gap:17}}>{next&&<input type="hidden" name="next" value={next}/>}{signup&&<><label>Full name<input name="full_name" required minLength={2} maxLength={70} autoComplete="name" placeholder="Your name" style={{display:"block",width:"100%",border:"1px solid #cbd6c7",padding:14,marginTop:6,borderRadius:6}}/></label><label>WhatsApp number (optional)<input name="whatsapp" type="tel" autoComplete="tel" maxLength={30} placeholder="+91 ..." style={{display:"block",width:"100%",border:"1px solid #cbd6c7",padding:14,marginTop:6,borderRadius:6}}/></label><p style={{fontSize:12,color:"#6b6194"}}>Your WhatsApp number is optional and will not be shown publicly.</p></>}<label>Email<input required type="email" name="email" autoComplete="email" style={{display:"block",width:"100%",border:"1px solid #cbd6c7",padding:14,marginTop:6,borderRadius:6}}/></label><label>Password<input required minLength={6} type="password" name="password" autoComplete={signup?"new-password":"current-password"} style={{display:"block",width:"100%",border:"1px solid #cbd6c7",padding:14,marginTop:6,borderRadius:6}}/></label><button className="button" type="submit" name="mode" value={signup?"signup":"login"}>{signup?"Create free account":"Sign in to dashboard"}</button></form><p style={{fontSize:13,color:"#7a8379",marginTop:22}}>{signup?"Already registered? Use the Sign In tab above.":"If you already registered, don't create another account. Use your original password."}</p></div>}
+import {redirect} from "next/navigation";
+import {Check} from "lucide-react";
+import {currentUser} from "@/lib/supabase-server";
+import {safeNext} from "@/lib/next-path";
+import {releasedLessons} from "@/lib/released-lessons";
+import {AuthForm} from "./auth-form";
+
+export const metadata = {title: "Student Account", robots: {index: false}};
+
+export default async function Auth({searchParams}: {searchParams: Promise<{error?: string; mode?: string; next?: string}>}) {
+  const q = await searchParams;
+  const signup = q.mode === "signup";
+  const next = safeNext(q.next);
+  const {user, down} = await currentUser();
+  if (user) redirect(next || "/my-learning");
+  const suffix = next ? "next=" + encodeURIComponent(next) : "";
+  return (
+    <div className="container gm-auth">
+      <section className="gm-auth-side">
+        <span className="eyebrow">GROW ME STUDENT ACCOUNT</span>
+        <h1>{signup ? <>Start learning <em>for free.</em></> : <>Welcome <em>back.</em></>}</h1>
+        <p>{signup ? "One free account opens the whole Instagram course and keeps your place in every lesson." : "Sign in and continue right where you stopped."}</p>
+        <ul>
+          <li><Check size={17}/> {releasedLessons.length} lessons, step by step</li>
+          <li><Check size={17}/> Your progress saved on every device</li>
+          <li><Check size={17}/> No payment needed for the course</li>
+        </ul>
+      </section>
+      <section className="gm-auth-card">
+        <nav className="gm-auth-tabs" aria-label="Account">
+          <Link href={"/auth" + (suffix && "?" + suffix)} aria-current={!signup ? "page" : undefined}>Sign in</Link>
+          <Link href={"/auth?mode=signup" + (suffix && "&" + suffix)} aria-current={signup ? "page" : undefined}>Create account</Link>
+        </nav>
+        {next?.startsWith("/courses/") && <p className="gm-auth-hint">{signup ? "Register for free" : "Sign in"} to watch this lesson.</p>}
+        {next === "/pricing" && <p className="gm-auth-hint">Your Studio membership will be linked to this account.</p>}
+        {down && <p role="alert" className="gm-auth-alert">We can&apos;t reach the server right now. If you are already signed in, your account and progress are safe. Please try again later.</p>}
+        {q.error === "callback" && <p role="alert" className="gm-auth-alert">That link has expired or was already used. Please sign in.</p>}
+        <AuthForm key={signup ? "signup" : "login"} signup={signup} next={next}/>
+      </section>
+    </div>
+  );
+}

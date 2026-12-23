@@ -8,9 +8,9 @@ test("home, library, category filter, search, and empty recovery", async ({
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "Small steps.",
+    "Instagram Growth.",
   );
-  await page.getByRole("link", { name: "Find your next idea" }).click();
+  await page.getByRole("link", { name: "Read free articles" }).click();
   await expect(page).toHaveURL(/\/articles$/);
   await expect(page.locator(".library-grid .article-card")).toHaveCount(6);
   await page
@@ -80,14 +80,24 @@ test("all article routes render, contents anchors work, missing pages return 404
   );
 });
 
-test("newsletter is honest, validates email, and does not send personal data", async ({
+test("newsletter validates the email and says what happened", async ({
   page,
 }) => {
-  await page.goto("/");
   const requests: string[] = [];
-  page.on("request", (r) => {
-    if (r.method() === "POST") requests.push(r.url());
+  let working = false;
+  // Never reaches the real database: the answer is given here.
+  await page.route("**/rpc/subscribe_newsletter", (r) => {
+    if (r.request().method() === "POST") requests.push(r.request().postData() || "");
+    return r.fulfill({
+      status: working || r.request().method() === "OPTIONS" ? 200 : 402,
+      headers: {
+        "access-control-allow-origin": "*",
+        "access-control-allow-headers": r.request().headers()["access-control-request-headers"] || "*",
+      },
+      json: working ? null : { message: "restricted" },
+    });
   });
+  await page.goto("/");
   await page
     .getByRole("textbox", { name: "Your email address" })
     .fill("invalid-email");
@@ -98,14 +108,20 @@ test("newsletter is honest, validates email, and does not send personal data", a
       .getByRole("textbox", { name: "Your email address" })
       .evaluate((el: HTMLInputElement) => el.validity.valid),
   ).toBeFalsy();
+  expect(requests).toEqual([]);
   await page
     .getByRole("textbox", { name: "Your email address" })
     .fill("reader@example.com");
   await page.getByRole("button", { name: "Count me in" }).click();
   await expect(page.getByRole("status")).toContainText(
-    "has not been saved or sent",
+    "We could not save your email",
   );
-  expect(requests).toEqual([]);
+  working = true;
+  await page.getByRole("button", { name: "Count me in" }).click();
+  await expect(page.getByRole("status")).toContainText(
+    "Thanks for subscribing!",
+  );
+  expect(requests).toHaveLength(2);
 });
 
 test("mobile navigation and pages have no horizontal overflow", async ({
@@ -116,6 +132,9 @@ test("mobile navigation and pages have no horizontal overflow", async ({
     for (const route of [
       "/",
       "/articles",
+      "/courses",
+      "/auth",
+      "/auth?mode=signup",
       "/about",
       "/articles/build-an-instagram-content-plan",
       "/privacy",
@@ -137,7 +156,7 @@ test("mobile navigation and pages have no horizontal overflow", async ({
   ).toBeVisible();
   await page
     .getByRole("navigation", { name: "Mobile navigation" })
-    .getByRole("link", { name: "About Grow Me" })
+    .getByRole("link", { name: "About", exact: true })
     .click();
   await expect(page).toHaveURL("/about");
   await expect(page.getByRole("button", { name: "Open menu" })).toBeVisible();
@@ -148,7 +167,7 @@ test("SEO metadata, sitemap, and robots are available", async ({
   request,
 }) => {
   await page.goto("/about");
-  await expect(page).toHaveTitle("About Grow Me | Grow Me");
+  await expect(page).toHaveTitle("About | Grow Me");
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
     "content",
     /free learning space/,
@@ -168,6 +187,9 @@ test("key pages meet automated WCAG A/AA checks at desktop and mobile widths", a
       "/",
       "/articles",
       "/articles/build-an-instagram-content-plan",
+      "/courses",
+      "/auth?mode=signup",
+      "/pricing",
       "/about",
       "/privacy",
     ]) {
@@ -193,7 +215,7 @@ test("article links can be copied for sharing", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/articles/build-an-instagram-content-plan");
   await page.getByRole("button", { name: "Copy link" }).click();
-  await expect(page.getByRole("status")).toContainText("Article link copied.");
+  await expect(page.locator(".share-status")).toContainText("Article link copied.");
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(
     "/articles/build-an-instagram-content-plan",
   );

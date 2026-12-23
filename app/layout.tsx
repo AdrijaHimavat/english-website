@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/header";
-import {serverSupabase} from "@/lib/supabase-server";
+import {currentUser,memberName} from "@/lib/supabase-server";
 import { Footer } from "@/components/footer";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
@@ -35,9 +35,8 @@ export const metadata: Metadata = {
 export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const sb=await serverSupabase();
-  const {data:{user}}=await sb.auth.getUser();
-  const studentName=typeof user?.user_metadata?.full_name==="string"?user.user_metadata.full_name.trim().slice(0,70):user?.email?.split("@")[0]||null;
+  const {user}=await currentUser();
+  const studentName=memberName(user);
   return (
     <html lang="en">
       <body>
