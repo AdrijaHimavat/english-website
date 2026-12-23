@@ -16,9 +16,10 @@ export default function Privacy() {
       <p>
         Articles and the first course lesson are open to everyone. A free
         account unlocks the other lessons. When you create one, your email
-        address and sign-in details are stored with our authentication
-        provider, Supabase, so that you can sign in and we can remember which
-        lessons you have opened.
+        address, name, WhatsApp number (if you give one), sign-in times and
+        lesson progress are stored with our service providers, Supabase and
+        Google (a private Google Sheet that only the Grow Me team can open), so
+        that you can sign in and continue where you stopped.
       </p>
       <h2>The newsletter</h2>
       <p>

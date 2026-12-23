@@ -4,27 +4,25 @@ import {ArrowRight, BookOpen, CalendarCheck, Check, ChevronDown, PlayCircle, Spa
 import {currentUser, memberName} from "@/lib/supabase-server";
 import {signOut} from "@/app/auth/actions";
 import {setLessonComplete} from "./actions";
+import {readProgress} from "@/lib/progress";
 import {releasedLessons} from "@/lib/released-lessons";
 import {instagramModules} from "@/lib/instagram-modules";
 import {ServiceNotice} from "@/components/service-notice";
 import "../courses/courses.css";
 
 export const metadata = {title: "My Learning", robots: {index: false}};
-const COURSE = "instagram-growth";
 
 export default async function MyLearning({searchParams}: {searchParams: Promise<{error?: string}>}) {
   const {sb, user, down} = await currentUser();
   if (down) return <ServiceNotice retry="/my-learning"/>;
   if (!user) redirect("/auth?next=/my-learning");
-  const [progress, watch] = await Promise.all([
-    sb.from("lesson_progress").select("lesson_id").eq("user_id", user.id).eq("course_slug", COURSE),
-    sb.from("lesson_watch").select("lesson_id,percent,updated_at").eq("user_id", user.id).eq("course_slug", COURSE).order("updated_at", {ascending: false}),
-  ]);
+  const progress = await readProgress(sb, user);
+  if (progress.gone) return <ServiceNotice retry="/contact" closed/>;
   // Never show 0% because a request failed.
-  if (progress.error || watch.error) return <ServiceNotice retry="/my-learning"/>;
+  if (!progress.ok) return <ServiceNotice retry="/my-learning"/>;
 
-  const completed = new Set(progress.data.map((r) => r.lesson_id));
-  const watched = new Map(watch.data.map((r) => [r.lesson_id, r.percent as number]));
+  const {completed, watch} = progress;
+  const watched = new Map(watch.map((r) => [r.lesson_id, r.percent]));
   const lessons = releasedLessons.map((l, i) => {
     const done = completed.has(l.slug);
     return {...l, n: i + 1, done, pct: done ? 100 : watched.get(l.slug) ?? 0};
@@ -33,7 +31,7 @@ export default async function MyLearning({searchParams}: {searchParams: Promise<
   const doneCount = lessons.filter((l) => l.done).length;
   const percent = Math.round((doneCount / total) * 100);
   // The lesson watched most recently and not finished, otherwise the first one still open.
-  const recent = watch.data.find((r) => !completed.has(r.lesson_id) && r.percent > 0 && lessons.some((l) => l.slug === r.lesson_id));
+  const recent = watch.find((r) => !completed.has(r.lesson_id) && r.percent > 0 && lessons.some((l) => l.slug === r.lesson_id));
   const nextUp = lessons.find((l) => l.slug === recent?.lesson_id) || lessons.find((l) => !l.done);
   const modules = [...new Set(lessons.map((l) => l.module))].map((m) => {
     const items = lessons.filter((l) => l.module === m);

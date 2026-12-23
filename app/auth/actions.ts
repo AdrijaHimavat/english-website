@@ -3,6 +3,7 @@ import {cookies} from "next/headers";
 import {redirect} from "next/navigation";
 import {supabaseWithOutage} from "@/lib/supabase-server";
 import {safeNext} from "@/lib/next-path";
+import {STUDENT_COOKIE} from "@/lib/session-cookie";
 
 export type AuthState = {error?: string; notice?: string; email?: string; name?: string; whatsapp?: string};
 
@@ -44,10 +45,10 @@ export async function authAction(_: AuthState, form: FormData): Promise<AuthStat
 }
 
 export async function signOut() {
-  const {sb} = await supabaseWithOutage();
-  await sb.auth.signOut();
-  // Always leave this device, even when the server could not be reached.
   const jar = await cookies();
+  if (jar.getAll().some((c) => c.name.startsWith("sb-"))) await (await supabaseWithOutage()).sb.auth.signOut();
+  // Always leave this device, even when the server could not be reached.
+  jar.delete(STUDENT_COOKIE);
   jar.getAll().filter((c) => c.name.startsWith("sb-")).forEach((c) => jar.delete(c.name));
   redirect("/auth");
 }

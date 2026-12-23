@@ -2,6 +2,7 @@ import type {Metadata} from "next";
 import Link from "next/link";
 import {ArrowUpRight, CalendarCheck, Check, Flame, RefreshCw, Sparkles, Smartphone} from "lucide-react";
 import {currentUser} from "@/lib/supabase-server";
+import {sheetMode} from "@/lib/session-cookie";
 import {STUDIO_PRICE, studioCheckoutUrl} from "@/lib/gumroad";
 import "./pricing.css";
 
@@ -34,11 +35,11 @@ const fmt = (d: string) => new Date(d).toLocaleDateString("en-GB", {day: "numeri
 export default async function Pricing() {
   const {sb, user} = await currentUser();
   let activeUntil: string | null = null;
-  if (user) {
+  if (user && !sheetMode) {
     const {data} = await sb.from("studio_subscriptions").select("expires_at").eq("user_id", user.id).maybeSingle();
     if (data?.expires_at && new Date(data.expires_at).getTime() > Date.now()) activeUntil = data.expires_at as string;
   }
-  const checkout = studioCheckoutUrl(user ? {id: user.id, email: user.email} : null);
+  const checkout = studioCheckoutUrl(user && !sheetMode ? {id: user.id, email: user.email} : null);
 
   return (
     <div className="gm-pricing">

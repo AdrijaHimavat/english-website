@@ -1,7 +1,7 @@
 import Link from "next/link";
 import {redirect} from "next/navigation";
 import {BookOpen, CalendarDays, Mail, Sparkles} from "lucide-react";
-import {currentUser} from "@/lib/supabase-server";
+import {supabaseUser} from "@/lib/supabase-server";
 import {ServiceNotice} from "@/components/service-notice";
 import {releasedLessons} from "@/lib/released-lessons";
 import {EmailTools, type EmailRow} from "./email-tools";
@@ -27,9 +27,9 @@ const fmt = (d: string | null) => (d ? new Date(d).toLocaleDateString("en-GB", {
 
 export default async function AdminMembers({searchParams}: {searchParams: Promise<{view?: string}>}) {
   const view = (await searchParams).view === "studio" ? "studio" : "all";
-  const {sb, user, down} = await currentUser();
+  const {sb, user, down} = await supabaseUser();
   if (down) return <ServiceNotice retry="/admin/emails"/>;
-  if (!user) redirect("/auth?next=/admin/emails");
+  if (!user) redirect("/auth?team=1&next=/admin/emails");
   const [{data, error}, {data: actData}, {data: salesData}] = await Promise.all([sb.rpc("admin_people"), sb.rpc("admin_studio_activity"), sb.rpc("admin_gumroad_sales")]);
   const sales = (salesData || []) as GumroadSaleRow[];
   const paidSales = sales.filter((x) => !x.refunded_at && (x.price_cents ?? 0) > 0);

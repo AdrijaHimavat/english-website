@@ -3753,3 +3753,8 @@ a.gm-course-card:focus-visible{outline:3px solid #7c5cf2;outline-offset:4px}
 .gm-intro-course-link{background:var(--gm-grad)!important;color:#fff!important;opacity:1!important}
 .course-hero h1 em{background:var(--gm-grad-ig);-webkit-background-clip:text;background-clip:text;color:transparent!important}
 .gm-mock-head>span{color:#625c70!important}
+.gm-auth-title{font-size:28px;margin:0 0 8px}
+.gm-auth-card .gm-auth-note{font-size:15px;line-height:1.6;color:var(--gm-soft-text);margin:0;overflow-wrap:anywhere}
+.gm-auth-form input.gm-auth-code{font-size:26px;letter-spacing:.3em;text-align:center;font-weight:700}
+.gm-auth-links{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.gm-auth-links button{border:0;background:none;color:#4c34c9;font-size:14px;font-weight:600;min-height:44px;cursor:pointer;padding:0}
