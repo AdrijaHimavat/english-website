@@ -10,6 +10,8 @@
  */
 const SHEET_API_SECRET = ''; // empty: setup makes one and shows it in the log
 
+const SHEET_ID = ''; // only for a script that lives outside the sheet: the sheet's ID
+
 // People sign in with only their email. Anyone who types a member's email opens that account.
 // true: a 6-digit code is emailed first (Gmail allows about 100 emails a day).
 const LOGIN_CODE = false;
@@ -24,8 +26,9 @@ const TABS = {
 };
 const MEMBERS_ = []; // members from before: {id, name, email, whatsapp, joined, lessons: [...], studio: {data, summary} or null}
 
+function book_() { return SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActive(); }
 function setup() {
-  const ss = SpreadsheetApp.getActive(), props = PropertiesService.getScriptProperties();
+  const ss = book_(), props = PropertiesService.getScriptProperties();
   Object.keys(TABS).forEach(name => {
     if (ss.getSheetByName(name)) return;
     const sh = ss.insertSheet(name);
@@ -65,6 +68,7 @@ function doPost(e) {
 }
 function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 function route_(b) {
+  if (b.action === 'setup') { setup(); return { tabs: Object.keys(TABS).length, students: rows_('Students').length }; } // safe to repeat
   if (b.action === 'start') return LOGIN_CODE ? start_(b) : locked_(() => enter_(b));
   if (b.action === 'verify') return locked_(() => verify_(b));
   if (b.action === 'me') return me_(b.id);
@@ -251,7 +255,7 @@ function team_(b) {
 function email_(v) { return String(v || '').trim().toLowerCase(); }
 function removed_(s) { return /remov|block/i.test(String(s.Access || '')); }
 function log_(s, what, lesson) { append_('Activity', { When: new Date(), Name: s.Name, Email: s.Email, What: what, Lesson: lesson || '' }); }
-function sheet_(name) { const sh = SpreadsheetApp.getActive().getSheetByName(name); if (!sh) throw new Error('Run setup first: ' + name); return sh; }
+function sheet_(name) { const sh = book_().getSheetByName(name); if (!sh) throw new Error('Run setup first: ' + name); return sh; }
 function head_(sh) { return sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].map(h => String(h).trim()); }
 function rows_(name) {
   const v = sheet_(name).getDataRange().getValues(), head = v[0].map(h => String(h).trim());
