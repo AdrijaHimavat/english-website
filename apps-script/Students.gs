@@ -5,7 +5,8 @@
  *   1. In a new, private Google Sheet: Extensions > Apps Script. Replace everything with this file. Save.
  *   2. Choose "setup" and press Run. Allow access. The tabs appear in the sheet.
  *   3. Deploy > New deployment > Web app > Execute as: Me > Who has access: Anyone > Deploy.
- *   4. Vercel needs two settings: SHEET_API_URL (the address ending in /exec) and SHEET_API_SECRET.
+ *   4. Grow Me Studio's Vercel project needs SHEET_API_URL (the address ending in /exec) and SHEET_API_SECRET.
+ *      growme.blog needs nothing: it reaches the sheet through Studio.
  * After editing this file: Deploy > Manage deployments > edit > New version > Deploy.
  */
 const SHEET_API_SECRET = ''; // empty: setup makes one and shows it in the log

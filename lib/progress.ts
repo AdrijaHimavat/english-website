@@ -13,7 +13,7 @@ type Sb = Awaited<ReturnType<typeof currentUser>>["sb"];
 /** Finished lessons, and how far each was watched (most recent first). */
 export async function readProgress(sb: Sb, user: User): Promise<Progress> {
   if (sheetMode) {
-    const r = await askSheet({action: "me", id: user.id});
+    const r = await askSheet({action: "me"});
     if (!r.ok) return {ok: false, gone: r.code === "gone" || r.code === "removed", completed: new Set(), watch: []};
     const list = (r.lessons as {id: string; percent: number; done: boolean; at: number}[]).sort((a, b) => b.at - a.at);
     return {ok: true, completed: new Set(list.filter((l) => l.done).map((l) => l.id)), watch: list.map((l) => ({lesson_id: l.id, percent: l.percent}))};
@@ -25,13 +25,13 @@ export async function readProgress(sb: Sb, user: User): Promise<Progress> {
   return {ok: !done.error && !watch.error, completed: new Set((done.data || []).map((r) => r.lesson_id as string)), watch: watch.data || []};
 }
 
-const about = (user: User, lesson: string) => ({id: user.id, lesson, title: releasedLessons.find((l) => l.slug === lesson)?.title, total: releasedLessons.length});
+const about = (lesson: string) => ({lesson, title: releasedLessons.find((l) => l.slug === lesson)?.title, total: releasedLessons.length});
 
 /** Saves the furthest point watched. Never goes backwards; 90% completes the lesson. */
 export async function writeWatch(sb: Sb, user: User, lesson: string, percent: number): Promise<{ok: boolean; completed: boolean}> {
   const p = Math.max(0, Math.min(100, Math.round(percent)));
   if (sheetMode) {
-    const r = await askSheet({action: "watch", ...about(user, lesson), percent: p});
+    const r = await askSheet({action: "watch", ...about(lesson), percent: p});
     return {ok: r.ok, completed: r.completed === true};
   }
   const no = {ok: false, completed: false}, row = {user_id: user.id, course_slug: COURSE, lesson_id: lesson};
@@ -47,7 +47,7 @@ export async function writeWatch(sb: Sb, user: User, lesson: string, percent: nu
 }
 
 export async function writeCompleted(sb: Sb, user: User, lesson: string, done: boolean): Promise<boolean> {
-  if (sheetMode) return (await askSheet({action: "complete", ...about(user, lesson), done})).ok;
+  if (sheetMode) return (await askSheet({action: "complete", ...about(lesson), done})).ok;
   const {error} = done
     ? await sb.from("lesson_progress").upsert({user_id: user.id, course_slug: COURSE, lesson_id: lesson, completed_at: new Date().toISOString()}, KEY)
     : await sb.from("lesson_progress").delete().eq("user_id", user.id).eq("course_slug", COURSE).eq("lesson_id", lesson);

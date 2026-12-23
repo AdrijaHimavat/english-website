@@ -2,7 +2,7 @@
 import {cookies} from "next/headers";
 import {redirect} from "next/navigation";
 import {askSheet, type SheetReply} from "@/lib/student-sheet";
-import {SESSION_DAYS, STUDENT_COOKIE, sealStudent, sheetMode, type Student} from "@/lib/session-cookie";
+import {SESSION_DAYS, STUDENT_COOKIE, sheetMode} from "@/lib/session-cookie";
 import {safeNext} from "@/lib/next-path";
 
 export type EmailState = {step: "email" | "details" | "code"; email: string; name: string; whatsapp: string; error?: string};
@@ -18,7 +18,7 @@ const SAY: Record<string, string> = {
 const LATER = "We can't reach the server right now. Please try again in a minute.";
 
 async function enter(r: SheetReply, form: FormData): Promise<never> {
-  (await cookies()).set(STUDENT_COOKIE, sealStudent(r.user as Student), {httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: SESSION_DAYS * 86400});
+  (await cookies()).set(STUDENT_COOKIE, String(r.session), {httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: SESSION_DAYS * 86400});
   redirect(safeNext(form.get("next")) || (r.isNew ? "/auth/welcome" : "/my-learning"));
 }
 
