@@ -24,20 +24,17 @@ const TABS = {
   'Studio archive': ['When', 'ID', 'Name', 'Email', 'Cycle', 'Done %', 'Data 1', 'Data 2', 'Data 3', 'Data 4', 'Data 5', 'Data 6'],
   Activity: ['When', 'Name', 'Email', 'What', 'Lesson'],
   Settings: ['Setting', 'Value', 'About'],
+  Newsletter: ['Email', 'Subscribed on', 'Status'],
+  Messages: ['When', 'Name', 'Email', 'Message', 'Status', 'ID'],
 };
 const MEMBERS_ = []; // members from before: {id, name, email, whatsapp, joined, lessons: [...], studio: {data, summary} or null}
 
+const FORMS_ = { Newsletter: [], Messages: [] }; // rows from before, in the same column order
+
 function book_() { return SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActive(); }
 function setup() {
-  const ss = book_(), props = PropertiesService.getScriptProperties();
-  Object.keys(TABS).forEach(name => {
-    if (ss.getSheetByName(name)) return;
-    const sh = ss.insertSheet(name);
-    sh.getRange(1, 1, 1, TABS[name].length).setValues([TABS[name]]).setFontWeight('bold').setBackground('#6448e0').setFontColor('#ffffff');
-    sh.setFrozenRows(1);
-    const from = TABS[name].indexOf(name === 'Studio' ? 'Time zone' : 'Data 1') + 1;
-    if (from) sh.hideColumns(from, TABS[name].length - from + 1); // for the app only
-  });
+  const props = PropertiesService.getScriptProperties();
+  Object.keys(TABS).forEach(tab_);
   if (!SHEET_API_SECRET && !props.getProperty('API_SECRET')) props.setProperty('API_SECRET', (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, ''));
   if (!setting_('Team code')) append_('Settings', { Setting: 'Team code', Value: 'GM-' + Utilities.getUuid().slice(0, 8).toUpperCase(), About: 'Opens the Team panel in Studio (Profile > Team code). It shows every member, so share it only with the team. Change it to lock everyone out.' });
   if (!setting_('Free Studio access')) append_('Settings', { Setting: 'Free Studio access', Value: 'Yes', About: 'Yes: everyone can use Studio. No: only people with a date in "Access until" on the Studio tab.' });
@@ -52,6 +49,18 @@ function setup() {
     });
   });
   Logger.log('Ready. ' + (SHEET_API_SECRET ? 'Next: Deploy > New deployment.' : 'SHEET_API_SECRET = ' + secret_()));
+}
+
+// Makes a tab the first time it is needed; an existing one is never touched.
+function tab_(name) {
+  const ss = book_();
+  if (ss.getSheetByName(name)) return;
+  const sh = ss.insertSheet(name);
+  sh.getRange(1, 1, 1, TABS[name].length).setValues([TABS[name]]).setFontWeight('bold').setBackground('#6448e0').setFontColor('#ffffff');
+  sh.setFrozenRows(1);
+  const from = TABS[name].indexOf(name === 'Studio' ? 'Time zone' : 'Data 1') + 1;
+  if (from) sh.hideColumns(from, TABS[name].length - from + 1); // for the app only
+  (FORMS_[name] || []).forEach(r => { const o = {}; TABS[name].forEach((h, i) => { o[h] = r[i]; }); append_(name, o); });
 }
 
 function secret_() { return SHEET_API_SECRET || PropertiesService.getScriptProperties().getProperty('API_SECRET'); }
@@ -75,6 +84,8 @@ function route_(b) {
   if (b.action === 'me') return me_(b.id);
   if (b.action === 'watch') return locked_(() => lesson_(b, false));
   if (b.action === 'complete') return locked_(() => lesson_(b, true));
+  if (b.action === 'newsletter') return locked_(() => newsletter_(b));
+  if (b.action === 'message') return locked_(() => message_(b));
   if (b.action === 'studioLoad') return studioLoad_(b);
   if (b.action === 'studioSave') return locked_(() => studioSave_(b));
   if (b.action === 'teamCheck') return teamCheck_(b);
@@ -177,6 +188,32 @@ function lesson_(b, manual) {
   const n = lessonsOf_(s.ID).filter(l => l.Status === 'Completed').length, total = Number(b.total) || 0;
   set_('Students', s._row, { 'Lessons completed': n, 'Course %': total ? Math.round((n / total) * 100) : '', 'Last lesson': title, 'Last activity': now });
   return { completed: done };
+}
+
+/* ---------- the forms on growme.blog ---------- */
+function limit_(key, max) { // per hour
+  const cache = CacheService.getScriptCache(), n = Number(cache.get('form:' + key) || 0);
+  if (n >= max) throw new Error('say:toomany');
+  cache.put('form:' + key, String(n + 1), 3600);
+}
+function newsletter_(b) {
+  const email = validEmail_(b.email);
+  tab_('Newsletter');
+  const old = find_('Newsletter', 'Email', email);
+  if (old && /^sub/i.test(old.Status)) return {};
+  limit_('newsletter', 200);
+  if (old) set_('Newsletter', old._row, { 'Subscribed on': new Date(), Status: 'Subscribed' });
+  else append_('Newsletter', { Email: email, 'Subscribed on': new Date(), Status: 'Subscribed' });
+  return {};
+}
+function message_(b) {
+  const email = validEmail_(b.email), name = String(b.name || '').trim().slice(0, 90), text = String(b.message || '').trim().slice(0, 4000), id = String(b.op || '').slice(0, 60);
+  if (name.length < 2 || text.length < 5 || !id) throw new Error('say:message');
+  tab_('Messages');
+  if (find_('Messages', 'ID', id)) return {}; // the same press sent twice
+  limit_('message:' + email, 5); limit_('message', 100);
+  append_('Messages', { When: new Date(), Name: name, Email: email, Message: text, Status: 'New', ID: id });
+  return {};
 }
 
 /* ---------- Grow Me Studio: plan, ticks and chat (packed by the app into the Data columns) ---------- */

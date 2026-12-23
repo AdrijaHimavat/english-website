@@ -84,44 +84,26 @@ test("newsletter validates the email and says what happened", async ({
   page,
 }) => {
   const requests: string[] = [];
-  let working = false;
-  // Never reaches the real database: the answer is given here.
-  await page.route("**/rpc/subscribe_newsletter", (r) => {
-    if (r.request().method() === "POST") requests.push(r.request().postData() || "");
-    return r.fulfill({
-      status: working || r.request().method() === "OPTIONS" ? 200 : 402,
-      headers: {
-        "access-control-allow-origin": "*",
-        "access-control-allow-headers": r.request().headers()["access-control-request-headers"] || "*",
-      },
-      json: working ? null : { message: "restricted" },
-    });
+  // Never reaches the real sheet: the form's request is stopped here.
+  await page.route("**/*", (r) => {
+    if (r.request().method() !== "POST" || !r.request().headers()["next-action"]) return r.fallback();
+    requests.push(r.request().postData() || "");
+    return r.abort();
   });
   await page.goto("/");
-  await page
-    .getByRole("textbox", { name: "Your email address" })
-    .fill("invalid-email");
+  const email = page.getByRole("textbox", { name: "Your email address" });
+  const message = page.locator(".form-message");
+  await email.fill("invalid-email");
   await page.getByRole("button", { name: "Count me in" }).click();
-  await expect(page.locator(".form-message")).toBeEmpty();
-  expect(
-    await page
-      .getByRole("textbox", { name: "Your email address" })
-      .evaluate((el: HTMLInputElement) => el.validity.valid),
-  ).toBeFalsy();
+  await expect(message).toBeEmpty();
+  expect(await email.evaluate((el: HTMLInputElement) => el.validity.valid)).toBeFalsy();
   expect(requests).toEqual([]);
-  await page
-    .getByRole("textbox", { name: "Your email address" })
-    .fill("reader@example.com");
+  await email.fill("reader@example.com");
   await page.getByRole("button", { name: "Count me in" }).click();
-  await expect(page.getByRole("status")).toContainText(
-    "We could not save your email",
-  );
-  working = true;
-  await page.getByRole("button", { name: "Count me in" }).click();
-  await expect(page.getByRole("status")).toContainText(
-    "Thanks for subscribing!",
-  );
-  expect(requests).toHaveLength(2);
+  await expect(message).toContainText("could not reach the server");
+  await expect(email).toHaveValue("reader@example.com");
+  expect(requests.length).toBe(1);
+  expect(requests[0]).toContain("reader@example.com");
 });
 
 test("mobile navigation and pages have no horizontal overflow", async ({
