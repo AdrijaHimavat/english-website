@@ -1,7 +1,7 @@
 "use server";
 import {cookies} from "next/headers";
 import {redirect} from "next/navigation";
-import {askSheet} from "@/lib/student-sheet";
+import {askSheet, type SheetReply} from "@/lib/student-sheet";
 import {SESSION_DAYS, STUDENT_COOKIE, sealStudent, sheetMode, type Student} from "@/lib/session-cookie";
 import {safeNext} from "@/lib/next-path";
 
@@ -17,6 +17,11 @@ const SAY: Record<string, string> = {
 };
 const LATER = "We can't reach the server right now. Please try again in a minute.";
 
+async function enter(r: SheetReply, form: FormData): Promise<never> {
+  (await cookies()).set(STUDENT_COOKIE, sealStudent(r.user as Student), {httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: SESSION_DAYS * 86400});
+  redirect(safeNext(form.get("next")) || (r.isNew ? "/auth/welcome" : "/my-learning"));
+}
+
 export async function emailAuth(prev: EmailState, form: FormData): Promise<EmailState> {
   const field = (k: string, max: number) => String(form.get(k) ?? "").trim().slice(0, max);
   const go = field("go", 10);
@@ -31,12 +36,13 @@ export async function emailAuth(prev: EmailState, form: FormData): Promise<Email
   if (prev.step === "code" && go !== "again") {
     const r = await askSheet({action: "verify", email: s.email, code: field("code", 12)});
     if (!r.ok) return {...s, error: SAY[r.code || ""] || LATER};
-    (await cookies()).set(STUDENT_COOKIE, sealStudent(r.user as Student), {httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: SESSION_DAYS * 86400});
-    redirect(safeNext(form.get("next")) || (r.isNew ? "/auth/welcome" : "/my-learning"));
+    return enter(r, form);
   }
   if (prev.step === "details" && s.name.length < 2) return {...s, error: "Please enter your name."};
   if (s.whatsapp && !/^\+?[0-9\s()-]{7,25}$/.test(s.whatsapp)) return {...s, error: "Please check your WhatsApp number."};
   const r = await askSheet({action: "start", email: s.email, name: prev.step === "email" ? "" : s.name, whatsapp: s.whatsapp});
   if (!r.ok) return {...s, error: SAY[r.code || ""] || LATER};
+  // The sheet decides: straight in with the email, or first a code (LOGIN_CODE in apps-script/Students.gs).
+  if (r.step === "in") return enter(r, form);
   return {...s, step: r.step === "details" ? "details" : "code"};
 }

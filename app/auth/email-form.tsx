@@ -6,7 +6,7 @@ const START: EmailState = {step: "email", email: "", name: "", whatsapp: ""};
 
 export function EmailForm({next}: {next: string | null}) {
   const [s, action, pending] = useActionState<EmailState, FormData>(emailAuth, START);
-  const label = s.step === "email" ? "Continue" : s.step === "details" ? "Send my code" : "Sign in";
+  const label = s.step === "email" ? "Continue" : s.step === "details" ? "Create my account" : "Sign in";
   return (
     <form action={action} className="gm-auth-form" key={s.step}>
       {next && <input type="hidden" name="next" value={next}/>}
