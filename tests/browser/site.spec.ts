@@ -202,3 +202,16 @@ test("article links can be copied for sharing", async ({ page, context }) => {
     "/articles/build-an-instagram-content-plan",
   );
 });
+
+test("every course lesson opens without an account", async ({ page, request }) => {
+  const map = await (await request.get("/sitemap.xml")).text();
+  const lessons = [...map.matchAll(/\/courses\/instagram-growth\/[a-z0-9-]+/g)].map((m) => m[0]);
+  expect(lessons.length).toBeGreaterThan(50);
+  const pages = await Promise.all(lessons.map((l) => request.get(l, { maxRedirects: 0 })));
+  expect(pages.filter((r) => r.status() !== 200)).toEqual([]);
+  await page.goto(lessons[1]);
+  await page.getByRole("button", { name: "Mark as complete" }).click();
+  await expect(page.getByRole("button", { name: "Completed" })).toBeVisible();
+  await page.goto("/courses");
+  await expect(page.locator(".gm-next-lesson")).toContainText("1 of");
+});

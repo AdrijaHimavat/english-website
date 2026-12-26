@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CopyPrompt } from "@/components/copy-prompt";
 import { Newsletter } from "@/components/newsletter";
 
 export const metadata: Metadata = {
@@ -91,7 +92,12 @@ export default function FreePrompts() {
             <ol className="prompt-list" start={n + 1}>
               {g.prompts.map((p) => {
                 n += 1;
-                return <li key={p}>{p}</li>;
+                return (
+                  <li key={p}>
+                    {p}
+                    <CopyPrompt text={p} label={`Copy prompt ${n}`} />
+                  </li>
+                );
               })}
             </ol>
           </section>

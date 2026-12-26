@@ -1,4 +1,5 @@
 import Link from "next/link";
+import {Suspense} from "react";
 import {redirect} from "next/navigation";
 import {ArrowRight, BookOpen, CalendarCheck, Check, ChevronDown, PlayCircle, Sparkles} from "lucide-react";
 import {currentUser, memberName} from "@/lib/supabase-server";
@@ -8,6 +9,7 @@ import {readProgress} from "@/lib/progress";
 import {releasedLessons} from "@/lib/released-lessons";
 import {instagramModules} from "@/lib/instagram-modules";
 import {ServiceNotice} from "@/components/service-notice";
+import {DeviceSync} from "@/components/device-sync";
 import "../courses/courses.css";
 
 export const metadata = {title: "My Learning", robots: {index: false}};
@@ -16,6 +18,23 @@ export default async function MyLearning({searchParams}: {searchParams: Promise<
   const {sb, user, down} = await currentUser();
   if (down) return <ServiceNotice retry="/my-learning"/>;
   if (!user) redirect("/auth?next=/my-learning");
+  const q = await searchParams;
+  // The sheet can take a few seconds: say so instead of leaving the last page on screen.
+  return <Suspense fallback={<Opening/>}><Dashboard sb={sb} user={user} failed={!!q.error}/></Suspense>;
+}
+
+function Opening() {
+  return (
+    <div className="gm-loading" role="status">
+      <span className="gm-loading-dot" aria-hidden="true"/>
+      <b>Opening your lessons…</b>
+      <p>This takes a few seconds.</p>
+    </div>
+  );
+}
+
+type Member = Awaited<ReturnType<typeof currentUser>>;
+async function Dashboard({sb, user, failed}: {sb: Member["sb"]; user: NonNullable<Member["user"]>; failed: boolean}) {
   const progress = await readProgress(sb, user);
   if (progress.gone) return <ServiceNotice retry="/contact" closed/>;
   // Never show 0% because a request failed.
@@ -38,7 +57,6 @@ export default async function MyLearning({searchParams}: {searchParams: Promise<
     return {m, title: instagramModules[m - 1]?.title ?? `Module ${m}`, items, done: items.filter((l) => l.done).length};
   });
   const finished = modules.filter((x) => x.done === x.items.length).length;
-  const q = await searchParams;
 
   return (
     <div className="course-shell">
@@ -56,7 +74,8 @@ export default async function MyLearning({searchParams}: {searchParams: Promise<
       </section>
 
       <div className="container gm-dash">
-        {q.error && <p role="alert" className="gm-dash-alert">We couldn&apos;t save that change. Please try again.</p>}
+        {failed && <p role="alert" className="gm-dash-alert">We couldn&apos;t save that change. Please try again.</p>}
+        <DeviceSync/>
         {nextUp ? (
           <Link href={`/courses/instagram-growth/${nextUp.slug}`} className="gm-dash-continue">
             <span className="gm-dash-continue-icon"><PlayCircle size={30}/></span>

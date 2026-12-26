@@ -7,6 +7,9 @@ export const STUDIO_PRICE = {amount: "$9", period: "a month"};
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+/** While the "Free Studio access" setting in the team sheet is Yes, nobody should be asked to pay. Set to false together with that setting. */
+export const STUDIO_FREE_BETA: boolean = true;
+
 /** Checkout link. The Grow Me user id travels in the URL so the sale reaches the right account even if a different email is used at checkout. */
 export function studioCheckoutUrl(user?: {id: string; email?: string | null} | null): string {
   const url = new URL(GUMROAD_PRODUCT_URL);

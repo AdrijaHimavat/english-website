@@ -14,8 +14,10 @@ export default function Privacy() {
       </p>
       <h2>Accounts</h2>
       <p>
-        Articles and the first course lesson are open to everyone. A free
-        account unlocks the other lessons. When you create one, your email
+        Every article and course lesson is open to everyone. Without an account,
+        your lesson progress is kept only in your own browser. An account is
+        optional: it keeps your progress on all your devices, and Grow Me Studio
+        needs one. When you create one, your email
         address, name, WhatsApp number (if you give one), sign-in times and
         lesson progress are stored with our service providers, Supabase and
         Google (a private Google Sheet that only the Grow Me team can open), so

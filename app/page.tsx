@@ -79,7 +79,7 @@ export default function Home() {
                 <Check size={14} /> No payment needed
               </span>
               <span>
-                <Check size={14} /> Your progress is saved
+                <Check size={14} /> No sign-up needed
               </span>
             </div>
           </div>

@@ -41,3 +41,12 @@ export async function setLessonCompleted(lessonId: string, complete: boolean): P
   revalidatePath("/my-learning");
   return {ok};
 }
+
+/** Finished lessons and the one being watched, for the course page. Null when there is nothing reliable to show. */
+export async function getCourseProgress(): Promise<{done: string[]; recent: string | null} | null> {
+  const {sb, user} = await currentUser();
+  if (!user) return null;
+  const p = await readProgress(sb, user);
+  if (!p.ok) return null;
+  return {done: [...p.completed], recent: p.watch.find((w) => w.percent > 0 && !p.completed.has(w.lesson_id))?.lesson_id ?? null};
+}

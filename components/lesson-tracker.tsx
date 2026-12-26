@@ -4,6 +4,7 @@ import {useEffect, useRef, useState} from "react";
 import {ArrowLeft, ArrowRight, CheckCircle2, Circle, LayoutDashboard} from "lucide-react";
 import {releasedLessons} from "@/lib/released-lessons";
 import {getLessonState, saveWatchProgress, setLessonCompleted, type LessonState} from "@/app/my-learning/progress-actions";
+import {deviceComplete, deviceProgress, deviceWatch, moveToAccount} from "@/lib/device-progress";
 
 type YTPlayer = {getCurrentTime(): number; getDuration(): number; getPlayerState(): number};
 declare global {
@@ -35,10 +36,19 @@ export function LessonTracker({slug}: {slug: string}) {
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState(false);
   const saved = useRef(0);
+  const guest = useRef<boolean | null>(null); // null until we know
 
   useEffect(() => {
     getLessonState(slug)
-      .then((s) => { setState(s); setPercent((x) => Math.max(x, s.percent)); saved.current = Math.max(saved.current, s.percent); setProblem(!!s.unavailable); })
+      .then(async (s) => {
+        if (!s.signedIn && !s.unavailable) {
+          const all = deviceProgress(), mine = all[slug];
+          return {...s, completed: !!mine?.done, percent: mine?.p || 0, doneCount: releasedLessons.filter((l) => all[l.slug]?.done).length};
+        }
+        // Signed in after watching as a visitor: bring that progress along.
+        return s.signedIn && !s.unavailable && Object.keys(deviceProgress()).length && (await moveToAccount()) ? getLessonState(slug) : s;
+      })
+      .then((s) => { guest.current = !s.signedIn && !s.unavailable; setState(s); setPercent((x) => Math.max(x, s.percent)); saved.current = Math.max(saved.current, s.percent); setProblem(!!s.unavailable); })
       .catch(() => setProblem(true));
   }, [slug]);
 
@@ -53,11 +63,11 @@ export function LessonTracker({slug}: {slug: string}) {
     // Sends the furthest point. If it moved on while we were saving, or a save failed, it goes out again.
     let retryAt = 0;
     const flush = async (force = false) => {
-      if (sending || Date.now() < retryAt || furthest <= saved.current) return;
+      if (guest.current === null || sending || Date.now() < retryAt || furthest <= saved.current) return;
       if (!force && furthest - saved.current < 10 && furthest < 90) return;
       sending = true;
       const p = furthest;
-      const r = await saveWatchProgress(slug, p).catch(() => ({ok: false, completed: false}));
+      const r = await (guest.current ? Promise.resolve(deviceWatch(slug, p)) : saveWatchProgress(slug, p)).catch(() => ({ok: false, completed: false}));
       sending = false;
       if (r.ok) saved.current = p; else retryAt = Date.now() + 15000;
       if (r.completed) setState((s) => (s && !s.completed ? {...s, completed: true, doneCount: s.doneCount + 1} : s));
@@ -94,9 +104,10 @@ export function LessonTracker({slug}: {slug: string}) {
     if (!state) return;
     setBusy(true);
     const complete = !state.completed;
-    const r = await setLessonCompleted(slug, complete).catch(() => ({ok: false}));
+    const r = await (state.signedIn ? setLessonCompleted(slug, complete) : Promise.resolve(deviceComplete(slug, complete))).catch(() => ({ok: false}));
     setProblem(!r.ok);
-    if (r.ok) setState({...state, completed: complete, doneCount: state.doneCount + (complete ? 1 : -1)});
+    if (r.ok) { if (!complete) { saved.current = 100; if (!state.signedIn) setPercent(0); } // undone by hand: leaving the page must not complete it again
+      setState({...state, completed: complete, doneCount: state.doneCount + (complete ? 1 : -1)}); }
     setBusy(false);
   }
 
@@ -111,24 +122,21 @@ export function LessonTracker({slug}: {slug: string}) {
           <div>
             <strong>{state?.completed ? "Lesson completed" : `Lesson ${index + 1} of ${releasedLessons.length}`}</strong>
             <span>
-              {problem ? "We couldn’t reach your account just now. Your saved progress is safe."
+              {problem ? (state && !state.signedIn && !state.unavailable ? "This browser doesn’t allow saving progress. You can still watch everything." : "We couldn’t reach your account just now. Your saved progress is safe.")
                 : !state ? "Loading your progress…"
-                : !state.signedIn ? "Sign in to save your progress automatically."
                 : tracking === "youtube" ? (state.completed ? "Nice work — this lesson is done." : "Completes automatically when you finish the video.")
                 : "Mark it complete when you’ve watched it."}
             </span>
           </div>
         </div>
-        {state?.signedIn ? (
+        {state && (state.signedIn || !state.unavailable) ? (
           <button type="button" className={`gm-lt-btn ${state.completed ? "is-done" : ""}`} onClick={toggle} disabled={busy}>
             {state.completed ? "Completed ✓" : "Mark as complete"}
           </button>
-        ) : state && !state.unavailable ? (
-          <Link href={`/auth?next=/courses/instagram-growth/${slug}`} className="gm-lt-btn">Sign in</Link>
         ) : null}
       </div>
       <div className="gm-lt-bar" role="progressbar" aria-valuenow={shown} aria-valuemin={0} aria-valuemax={100} aria-label="Lesson progress"><i style={{width: `${shown}%`}}/></div>
-      <div className="gm-lt-meta"><span>This lesson: {shown}%</span>{state?.signedIn && <span>Course: {state.doneCount}/{state.total} lessons · {coursePct}%</span>}</div>
+      <div className="gm-lt-meta"><span>This lesson: {shown}%</span>{state && !state.unavailable && <span>Course: {state.doneCount}/{state.total} lessons · {coursePct}%</span>}</div>
 
       <nav className="gm-lt-nav" aria-label="Lesson navigation">
         {prev ? (
@@ -141,10 +149,12 @@ export function LessonTracker({slug}: {slug: string}) {
             <span><small>Next lesson</small><b>{next.title}</b></span><ArrowRight size={20}/>
           </Link>
         ) : (
-          <Link href="/my-learning" className="gm-lt-card gm-lt-next"><span><small>You reached the last lesson</small><b>Back to my dashboard</b></span><LayoutDashboard size={20}/></Link>
+          <Link href={state?.signedIn ? "/my-learning" : "/courses#curriculum"} className="gm-lt-card gm-lt-next"><span><small>You reached the last lesson</small><b>{state?.signedIn ? "Back to my dashboard" : "All course topics"}</b></span><LayoutDashboard size={20}/></Link>
         )}
       </nav>
-      {lesson && <p className="gm-lt-module">Module {String(lesson.module).padStart(2, "0")} · <Link href="/my-learning">Open my dashboard</Link></p>}
+      {lesson && <p className="gm-lt-module">Module {String(lesson.module).padStart(2, "0")} · {state && !state.signedIn && !state.unavailable
+        ? <>Progress is kept on this device. <Link href={`/auth?next=/courses/instagram-growth/${slug}`}>Sign in</Link> to keep it on all your devices (optional, free).</>
+        : <Link href="/my-learning">Open my dashboard</Link>}</p>}
     </div>
   );
 }

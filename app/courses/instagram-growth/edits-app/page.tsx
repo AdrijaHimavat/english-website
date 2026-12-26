@@ -10,7 +10,7 @@ export default function EditsLesson(){return <section className="container" styl
 <div style={{background:"#18132c",borderRadius:12,overflow:"hidden",aspectRatio:"16/9"}}><iframe title="Edits App lesson video" src="https://www.youtube-nocookie.com/embed/wfYFQ-WGx3k?rel=0&enablejsapi=1" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen style={{width:"100%",height:"100%",border:0}}/></div>
 <LessonTracker slug="edits-app"/>
 
-<p style={{fontSize:13,color:"#625c70",marginTop:16}}>Free lesson · No login required</p>
+<p style={{fontSize:13,color:"#625c70",marginTop:16}}>Free lesson</p>
 <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(260px,1fr))",gap:35,marginTop:55}}>
 <div><span className="eyebrow">ABOUT THIS LESSON</span><h2 style={{fontSize:32,margin:"10px 0 14px"}}>Make video editing easier.</h2><p style={{lineHeight:1.9,color:"#5e5582"}}>This lesson introduces the Edits app as a practical tool for producing Instagram video content. Watch the tutorial, explore the interface, and experiment with a short video of your own.</p></div>
 <div style={{padding:26,background:"#f4f1ff",borderRadius:12}}><BookOpen size={24} color="#4f4576"/><h3 style={{fontSize:23,margin:"13px 0"}}>What you'll explore</h3>{["Getting started with the Edits app","Editing short-form videos","Refining your content before publishing","Building a repeatable editing workflow"].map(item=><p key={item} style={{display:"flex",gap:10,alignItems:"start",lineHeight:1.6,fontSize:14,marginBottom:13}}><CheckCircle2 size={18} color="#685e90" style={{flexShrink:0,marginTop:2}}/>{item}</p>)}</div></div>

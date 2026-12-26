@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { articles } from "@/lib/articles";
+import { releasedLessons } from "@/lib/released-lessons";
 export default function sitemap(): MetadataRoute.Sitemap {
   const site = process.env.NEXT_PUBLIC_SITE_URL || "https://growme.blog";
   const latest = new Date(Math.max(...articles.map((a) => Date.parse(a.date))));
@@ -11,8 +12,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${site}/pricing`, priority: 0.8 },
     { url: `${site}/about`, priority: 0.6 },
     { url: `${site}/contact`, priority: 0.4 },
-    // Only the Introduction is public; other lessons redirect to sign-up and must not be listed.
-    { url: `${site}/courses/instagram-growth/introduction`, priority: 0.8 },
+    ...releasedLessons.map((l) => ({
+      url: `${site}/courses/instagram-growth/${l.slug}`,
+      priority: 0.8,
+    })),
     ...articles.map((a) => ({
       url: `${site}/articles/${a.slug}`,
       lastModified: new Date(a.date),

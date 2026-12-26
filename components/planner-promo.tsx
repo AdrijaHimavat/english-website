@@ -20,7 +20,7 @@ export function PlannerPromo() {
   return (
     <section className="gm-planner" aria-labelledby="planner-heading">
       <div className="gm-planner-copy">
-        <span className="gm-planner-badge">NEW · FOR MEMBERS</span>
+        <span className="gm-planner-badge">NEW · FREE DURING THE BETA</span>
         <h2 id="planner-heading">
           Grow Me Studio<span className="heading-dot">.</span>
           <br />
@@ -42,9 +42,9 @@ export function PlannerPromo() {
           <a href={STUDIO_URL} className="button gm-planner-cta" target="_blank" rel="noopener">
             OPEN THE PLANNER <ArrowUpRight size={20} />
           </a>
-          <Link href="/pricing" className="text-button">See membership price <ArrowUpRight size={16} /></Link>
+          <Link href="/pricing" className="text-button">What’s included <ArrowUpRight size={16} /></Link>
         </div>
-        <div className="gm-planner-note"><Check size={14} /> Sign in with your growme.blog account · Works on any phone</div>
+        <div className="gm-planner-note"><Check size={14} /> Just enter your email · Works on any phone</div>
       </div>
 
       <div className="gm-planner-visual" aria-hidden="true">

@@ -3758,3 +3758,47 @@ a.gm-course-card:focus-visible{outline:3px solid #7c5cf2;outline-offset:4px}
 .gm-auth-form input.gm-auth-code{font-size:26px;letter-spacing:.3em;text-align:center;font-weight:700}
 .gm-auth-links{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .gm-auth-links button{border:0;background:none;color:#4c34c9;font-size:14px;font-weight:600;min-height:44px;cursor:pointer;padding:0}
+
+/* Course: open to everyone */
+.gm-next-lesson{display:flex;align-items:center;gap:16px;padding:18px 20px;margin-bottom:18px;border-radius:20px;background:var(--gm-grad);color:#fff!important;box-shadow:0 14px 34px rgba(99,102,241,.25)}
+.gm-next-lesson>span{flex:1;min-width:0}
+.gm-next-lesson small{display:block;font-size:13px;font-weight:600}
+.gm-next-lesson b{display:block;font-size:18px;line-height:1.35}
+.gm-next-lesson svg{flex:none}
+.syllabus-count.is-soon{color:#6b6480!important}
+.syllabus-count{white-space:nowrap}
+.gm-part-link{min-height:52px;border-radius:12px;transition:background .15s}
+.gm-part-link:hover{background:#f0ebfd}
+.syllabus-part.is-soon{color:#6b6480!important}
+.syllabus-part>svg,.syllabus-part>.gm-part-done{flex:none}
+.syllabus-part{flex-wrap:nowrap!important}
+.gm-siblings{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:4px}
+.gm-siblings a{display:flex;gap:12px;align-items:center;min-height:46px;padding:8px 12px;border-radius:12px;color:#3b3550;font-size:15px;line-height:1.4}
+.gm-siblings b{flex:none;min-width:26px;color:#5b3fd6;font-size:14px}
+.gm-siblings a:hover{background:#f4f1ff}
+.gm-siblings a[aria-current]{background:#ede7ff;color:#241b32;font-weight:700}
+.gm-lt-module{font-size:13px!important;line-height:1.6}.gm-lt-module a{color:#4c34c9;text-decoration:underline;text-underline-offset:3px}
+.gm-lt-meta{font-size:13px!important}
+.gm-dashboard-mock .gm-mock-row{font-size:15px}
+.gm-dashboard-mock .gm-mock-row svg:last-child{margin-left:0}
+.gm-dashboard-mock .gm-mock-row svg{flex:none;color:#5b3fd6}
+.gm-dashboard-mock .gm-mock-row small{margin-left:auto;font-size:13px;color:#625c70}
+.gm-copy{display:flex;align-items:center;gap:7px;min-height:40px;margin-top:10px;padding:0 14px;border-radius:11px;border:1px solid #d9cef7;background:#f7f4ff;color:#4c34c9;font-size:14px;font-weight:700;cursor:pointer}
+.gm-copy:hover{background:#ede7ff}
+.gm-loading{min-height:60vh;display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;color:#3b3550}
+.gm-loading p{margin:0;color:#625c70}
+.gm-loading-dot{width:38px;height:38px;border-radius:50%;border:4px solid #e4dcfa;border-top-color:#6d4fe0;animation:gm-spin 1s linear infinite}
+@keyframes gm-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.gm-loading-dot{animation-duration:4s}}
+@media(max-width:620px){.gm-next-lesson{padding:16px;gap:12px}.syllabus-parts{padding-left:12px!important;padding-right:12px!important}}
+.gm-lt-next>span{margin-left:auto}
+
+/* Nothing meant to be read is smaller than 12px */
+.eyebrow.eyebrow.eyebrow,.hero-kicker.hero-kicker{font-size:12px!important;letter-spacing:.12em!important}
+.newsletter .button.button,.library-hero .button.button,form .button.button{font-size:14px!important}
+.gm-intro-feature-top>span:last-child,.gm-mock-head>span,.gm-lt-card small{font-size:12px!important}
+.results-heading>span,.results-heading span,.library-bottom-note{font-size:13px!important}
+.pagination a,.pagination span{font-size:14px!important}
+.pagination>div a,.pagination>div span{min-width:40px;min-height:40px;display:inline-grid;place-items:center}
+.value-card p{font-size:14px!important;line-height:1.65!important}
+@media(max-width:480px){.values-grid,.value-grid{grid-template-columns:1fr!important}}
